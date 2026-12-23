@@ -117,12 +117,12 @@ Download the release for your Minecraft and loader combination:
 
 | Minecraft Java | Loader | Fabric API | Java | Download |
 |:--|:--|:--|--:|:--|
-| 1.20.1 | Fabric 0.16.14 | 0.92.2+1.20.1 | 17 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0+fabric.1.20.1.jar) |
-| 1.20.1 | Forge 47.4.32 | — | 17 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0+forge.1.20.1.jar) |
-| 1.21.1 | Fabric 0.16.14 | 0.116.12+1.21.1 | 21 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0+fabric.1.21.1.jar) |
-| 1.21.1 | NeoForge 21.1.268 | — | 21 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0+neoforge.1.21.1.jar) |
-| 26.4.1 | Fabric 0.20.1 | 0.170.1+26.4.1 | 25 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0+fabric.26.4.1.jar) |
-| 26.4.1 | NeoForge 26.4.1.4-beta | — | 25 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0+neoforge.26.4.1.jar) |
+| 1.20.1 | Fabric 0.16.14 | 0.92.2+1.20.1 | 17 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0%2Bfabric.1.20.1.jar) |
+| 1.20.1 | Forge 47.4.32 | — | 17 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0%2Bforge.1.20.1.jar) |
+| 1.21.1 | Fabric 0.16.14 | 0.116.12+1.21.1 | 21 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0%2Bfabric.1.21.1.jar) |
+| 1.21.1 | NeoForge 21.1.268 | — | 21 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0%2Bneoforge.1.21.1.jar) |
+| 26.4.1 | Fabric 0.20.1 | 0.170.1+26.4.1 | 25 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0%2Bfabric.26.4.1.jar) |
+| 26.4.1 | NeoForge 26.4.1.4-beta | — | 25 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0%2Bneoforge.26.4.1.jar) |
 
 See [all release files](https://github.com/Akiryusei/Ward-Lantern/releases/tag/v1.0.0), [SHA-256 checksums](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/SHA256SUMS.txt) and the [support matrix](SUPPORT-MATRIX.md). Other Minecraft releases and loaders are not implied. Mod Menu integration is optional on Fabric. Held dynamic light depends on version-specific integrations; most cross-mod combinations are not part of this acceptance.
 
