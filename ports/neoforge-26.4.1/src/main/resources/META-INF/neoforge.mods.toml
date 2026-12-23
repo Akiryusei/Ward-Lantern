@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All rights reserved"
+[[mods]]
+modId="wardlantern"
+version="1.0.0-beta.1+26.4.1"
+displayName="Ward Lantern"
+description="Carry or place an amethyst-powered ward."
+[[mixins]]
+config="wardlantern.mixins.json"
+[[mixins]]
+config="wardlantern.threats.mixins.json"
+[[dependencies.wardlantern]]
+modId="neoforge"
+type="required"
+versionRange="[26.4.1.4-beta,26.4.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.wardlantern]]
+modId="minecraft"
+type="required"
+versionRange="[26.4.1,26.4.2)"
+ordering="NONE"
+side="BOTH"
