@@ -65,7 +65,21 @@ final class Wards {
     void recharged(ServerPlayer p, ItemStack stack) {
         var field = active.get(p);
         if (field != null && field.stack == stack) field.send(Cue.REFILL, Vec3.ZERO);
+        else meter(p,null,stack,true);
         sound(p.level(), center(p.position()), Cue.REFILL);
+    }
+
+    // HUD-only server-confirmed status for inactive lamps. Does not create fields.
+    static void meter(ServerPlayer p, Stand stand, ItemStack stack, boolean refill) {
+        if (!(stack.getItem() instanceof Lamp lamp)) return;
+        if (p != null && p.getMainHandItem()!=stack && p.getOffhandItem()!=stack && beltItem(p)!=stack) return;
+        Vec3 origin = stand == null ? Vec3.ZERO : stand.origin();
+        View view = new View(p == null ? 0 : p.getId(), origin, lamp.radius, integrity(stack), lamp.strength,
+                refill ? new Vec3(1,0,0) : Vec3.ZERO,
+                HumanoidArm.RIGHT,Cue.METER.ordinal(),Settings.shape==Zone.Shape.CUBE,p!=null && beltItem(p)==stack,false);
+        if (p != null) ServerPlayNetworking.send(p,view);
+        else if (stand.getLevel() instanceof ServerLevel world)
+            for(var watcher : PlayerLookup.around(world,origin,lamp.radius+2)) ServerPlayNetworking.send(watcher,view);
     }
 
     private ItemStack findShard(ServerPlayer player) {
@@ -160,11 +174,11 @@ final class Wards {
         // Actual main inventory, off hand, and the optional real server BODY
         // slot. Do not repair inert chest items, item entities or offline saves.
         for (var item : p.getInventory().getNonEquipmentItems())
-            if (item != running) repair(p.level(), item, false);
+            if (item != running && repair(p.level(), item, false)) meter(p,null,item,false);
         var offhand = p.getOffhandItem();
-        if (offhand != running) repair(p.level(), offhand, false);
+        if (offhand != running && repair(p.level(), offhand, false)) meter(p,null,offhand,false);
         var belt = beltItem(p);
-        if (belt != running) repair(p.level(), belt, false);
+        if (belt != running && repair(p.level(), belt, false)) meter(p,null,belt,false);
     }
 
     static boolean eligible(ServerPlayer p) {
