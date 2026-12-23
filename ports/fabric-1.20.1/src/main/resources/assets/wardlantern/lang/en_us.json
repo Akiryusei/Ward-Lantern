@@ -41,7 +41,7 @@
   "wardlantern.settings.stylizedBreak": "Stylized Break · %s",
   "wardlantern.settings.stylizedBreak.tip": "Client only. Splits a breached ward into bright facets. Manual shutdown stays the same. Default is Off.",
   "wardlantern.settings.shape": "Ward Shape · %s%s",
-  "wardlantern.settings.shape.tip": "Server gameplay. Changes the protected volume for every ward. Default is Dome.",
+  "wardlantern.settings.shape.tip": "Server gameplay. Changes the protected volume for every ward. Default is Cube.",
   "wardlantern.settings.cube": "Cube",
   "wardlantern.settings.dome": "Dome",
   "wardlantern.settings.recharge": "Recharge · %s%s",
@@ -61,5 +61,10 @@
   "wardlantern.settings.mode.OFF": "Off",
   "wardlantern.settings.frames.OFF": "Off",
   "wardlantern.settings.frames.HITS_AND_BREACH": "Hits and Breach",
-  "wardlantern.settings.frames.BREACH_ONLY": "Breach Only"
+  "wardlantern.settings.frames.BREACH_ONLY": "Breach Only",
+  "wardlantern.settings.hud": "Integrity HUD · %s",
+  "wardlantern.settings.hud.tip": "Client only. Auto appears briefly after a hit, repair or refill. Always keeps held integrity visible while active. Off hides the temporary display. Default is Auto.",
+  "wardlantern.settings.hud.AUTO": "Auto",
+  "wardlantern.settings.hud.ALWAYS": "Always",
+  "wardlantern.settings.hud.OFF": "Off"
 }

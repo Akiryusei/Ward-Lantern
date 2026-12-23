@@ -19,7 +19,8 @@
     "CreativeListenerMixin",
     "WardPostAccess",
     "GripMixin",
-    "GripSwapMixin"
+    "GripSwapMixin",
+    "LanternRenderMixin"
   ],
   "injectors": {
     "defaultRequire": 1

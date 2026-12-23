@@ -47,6 +47,9 @@ public final class WardClient implements ClientModInitializer {
         return new RequestRules.Action(policy.session(), ++sequence, value);
     }
     private int brokenUntil;
+    private final IntegrityHud integrityHud = new IntegrityHud();
+    void switchHud(){ integrityHud.mode=IntegrityHud.Mode.values()[(integrityHud.mode.ordinal()+1)%IntegrityHud.Mode.values().length];save(); }
+    Component hudLabel(){return label("hud",label("hud."+integrityHud.mode.name()));}
 
     void cycle() {
         mode = Mode.values()[(mode.ordinal() + 1) % Mode.values().length];
@@ -85,7 +88,7 @@ public final class WardClient implements ClientModInitializer {
         return "# Ward display options are ADAPTIVE, FULL, OUTLINE, DOTS and OFF.\ndome=" + mode
                 + "\ngroundOutline=" + outline
                 + "\n# Use SPRITE or MODEL.\nitem=" + (volume ? "MODEL" : "SPRITE")
-                + "\n# Disable if another first-person renderer supplies hands.\ngrip=" + grip + "\n" + fun.serialize();
+                + "\n# Disable if another first-person renderer supplies hands.\ngrip=" + grip + "\nintegrityHud="+integrityHud.mode+"\n" + fun.serialize();
     }
 
     private void save() {
@@ -98,7 +101,7 @@ public final class WardClient implements ClientModInitializer {
     // FirstPersonHandsAndItems can still render the previous stack between a slot
     // packet and its next tick. Resolve that hand by owner and side. Inventory
     // icons and optional dynamic lights still require the actual equipped stack.
-    static boolean handLit(net.minecraft.world.entity.LivingEntity owner, HumanoidArm arm, ItemStack model) {
+    public static boolean handLit(net.minecraft.world.entity.LivingEntity owner, HumanoidArm arm, ItemStack model) {
         if (owner == null) return false;
         Shell field = shells.get(new Source(owner.getId(), Vec3.ZERO));
         if (field == null || field.closing >= 0 || field.belt || field.arm != arm) return false;
@@ -106,7 +109,17 @@ public final class WardClient implements ClientModInitializer {
         return held.is(model.getItem());
     }
 
+    private record HandModel(net.minecraft.world.entity.LivingEntity owner, HumanoidArm arm) {}
+    private static final ThreadLocal<HandModel> HAND_MODEL = new ThreadLocal<>();
+    public static <T> T scopedModel(net.minecraft.world.entity.LivingEntity owner,net.minecraft.world.item.ItemDisplayContext context,java.util.function.Supplier<T> action) {
+        HandModel old=HAND_MODEL.get();
+        HumanoidArm side=switch(context){case FIRST_PERSON_LEFT_HAND,THIRD_PERSON_LEFT_HAND -> HumanoidArm.LEFT;case FIRST_PERSON_RIGHT_HAND,THIRD_PERSON_RIGHT_HAND -> HumanoidArm.RIGHT;default -> null;};
+        if(owner!=null&&side!=null)HAND_MODEL.set(new HandModel(owner,side));else HAND_MODEL.remove();
+        try{return action.get();}finally{if(old==null)HAND_MODEL.remove();else HAND_MODEL.set(old);}
+    }
     public static boolean lit(ItemStack item) {
+        HandModel model=HAND_MODEL.get();
+        if(model!=null)return handLit(model.owner(),model.arm(),item);
         var world = Minecraft.getInstance().level;
         if (world == null || item.isEmpty()) return false;
         for (var entry : shells.entrySet()) {
@@ -122,29 +135,9 @@ public final class WardClient implements ClientModInitializer {
         var p = Minecraft.getInstance().player;
         if (p == null) return;
         var field = shells.get(new Source(p.getId(), Vec3.ZERO));
-        boolean broken = tick < brokenUntil;
-        if (!broken && (field == null || field.closing >= 0)) return;
-        int x = gui.guiWidth() / 2 - 40;
-        int y = gui.guiHeight() - 53;
-        if (!broken && p.isCreative() && (WardLantern.creativeLamp(p.getItemInHand(field.arm==p.getMainArm() ? net.minecraft.world.InteractionHand.MAIN_HAND : net.minecraft.world.InteractionHand.OFF_HAND)))) {
-            gui.drawString(Minecraft.getInstance().font, Component.literal("∞"), x+38,y-4,0xffa4fbfd); return;
-        }
-        int total = broken ? 12 : field.maximum;
-        int count = broken ? 0 : field.remaining;
-        int color = count * 3 <= total ? 0xffff8c81 : 0xffc2a0ff;
-        gui.fill(x - 2, y - 2, x + 82, y + 6, broken ? 0xff7c252e : 0xe3191424);
-        for (int i = 0; i < total; i++) {
-            int left = x + i * 82 / total;
-            int right = x + (i + 1) * 82 / total - (total > 16 ? 1 : 2);
-            gui.fill(left, y, right, y + 4, i < count ? color : 0xff49394e);
-            if (i < count) gui.fill(left, y, right, y + 1, 0xfff2eaff);
-        }
-        if (broken) {
-            for (int i = -4; i <= 4; i++) {
-                gui.fill(x + 40 + i, y + 1 + i, x + 42 + i, y + 3 + i, 0xffffae97);
-                gui.fill(x + 40 + i, y + 1 - i, x + 42 + i, y + 3 - i, 0xffffae97);
-            }
-        }
+        if(integrityHud.mode==IntegrityHud.Mode.ALWAYS && field!=null && field.closing<0)
+            integrityHud.always(field.remaining,field.maximum, p.isCreative() && creativeLamp(p.getItemInHand(field.arm==p.getMainArm()?net.minecraft.world.InteractionHand.MAIN_HAND:net.minecraft.world.InteractionHand.OFF_HAND)));
+        integrityHud.render(gui,tick);
     }
 
     private void inspect(GuiGraphics gui) {
@@ -221,6 +214,7 @@ public final class WardClient implements ClientModInitializer {
         });
         var props = Settings.read("client", options());
         fun.load(props);
+        integrityHud.load(props);
         try { mode = Mode.valueOf(props.getProperty("dome", "ADAPTIVE").strip()); }
         catch (IllegalArgumentException ignored) { mode = Mode.ADAPTIVE; }
         outline = Boolean.parseBoolean(props.getProperty("groundOutline", "true").strip());
@@ -238,15 +232,17 @@ public final class WardClient implements ClientModInitializer {
         var display = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.wardlantern.display",
                 InputConstants.KEY_H, "key.categories.gameplay"));
         ClientPlayNetworking.registerGlobalReceiver(VIEW,(client,handler,b,response)->{View v=readView(b);client.execute(()->receive(v));});
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> { shells.clear(); policy = null; brokenUntil = 0; });
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> { shells.clear(); policy = null; brokenUntil = 0; integrityHud.clear(); });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (mc.level == null || mc.player == null || mc.isPaused()) return;
             if (lastLevel != mc.level) {
                 shells.clear();
                 fun.reset();
+                integrityHud.clear();
                 lastLevel = mc.level;
             }
             tick++;
+            if(tick%5==0)integrityHud.sample(mc.player,mc.level,tick);
             if(policy==null && tick%20==1 && ClientPlayNetworking.canSend(READ_POLICY))
                 ClientPlayNetworking.send(READ_POLICY,net.fabricmc.fabric.api.networking.v1.PacketByteBufs.empty());
             shells.values().removeIf(s -> tick - s.seen > 16 || s.closing >= 0 && tick - s.closing >= CLOSE);
@@ -282,6 +278,14 @@ public final class WardClient implements ClientModInitializer {
         if (player != null && player.getId() == v.entity()) {
             if (cue == Cue.BREAK) brokenUntil = tick + 26;
             if (cue == Cue.OPEN) brokenUntil = 0;
+        }
+        if(player!=null && (cue==Cue.HIT || cue==Cue.BREAK || cue==Cue.REFILL || (s!=null&&cue==Cue.SYNC&&v.integrity()>s.remaining))) {
+            boolean own=v.entity()==player.getId();
+            boolean nearby=v.entity()==0 && player.position().distanceToSqr(v.origin())<=Math.pow(v.radius()+2,2);
+            if(own||nearby) {
+                boolean infinite=own?creativeLamp(v.arm()==player.getMainArm()?player.getMainHandItem():player.getOffhandItem()):Minecraft.getInstance().level.getBlockEntity(BlockPos.containing(v.origin())) instanceof Stand stand && stand.creativeOnly();
+                integrityHud.event(v.integrity(),v.strength(),infinite,cue==Cue.BREAK,tick,own?-1:player.position().distanceToSqr(v.origin()));
+            }
         }
         if (cue == Cue.REMOVE) {
             shells.remove(key);
