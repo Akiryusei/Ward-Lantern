@@ -3,6 +3,7 @@
   "id": "wardlantern",
   "version": "0.4.9+26.4.1",
   "name": "Ward Lantern",
+  "license": "MIT",
   "icon": "assets/wardlantern/icon.png",
   "description": "Carry or place a Soul Lantern ward powered by amethyst.",
   "environment": "*",

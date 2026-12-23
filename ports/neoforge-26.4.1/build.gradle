@@ -49,3 +49,8 @@ neoForge.runs {
         programArguments.addAll '--username','Rowan','--uuid','00000000000040008000000000000001','--accessToken','0','--width','1280','--height','720','--quickPlayMultiplayer','127.0.0.1:25912'
     }
 }
+// Include the project's licence and third-party scope notice in every distribution.
+tasks.named('processResources') {
+    from(rootProject.file('../../LICENSE'))
+    from(rootProject.file('../../LICENSE-NOTICE.md'))
+}

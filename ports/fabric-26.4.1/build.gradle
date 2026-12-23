@@ -30,3 +30,8 @@ tasks.register('zoneTest', JavaExec) {
     mainClass = 'dev.wardlantern.ZoneTest'
 }
 check.dependsOn zoneTest
+// Include the project's licence and third-party scope notice in every distribution.
+tasks.named('processResources') {
+    from(rootProject.file('../../LICENSE'))
+    from(rootProject.file('../../LICENSE-NOTICE.md'))
+}

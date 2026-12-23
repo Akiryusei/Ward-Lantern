@@ -1,6 +1,6 @@
 modLoader="javafml"
 loaderVersion="[47,48)"
-license="All rights reserved"
+license="MIT"
 [[mods]]
 modId="wardlantern"
 version="1.0.0"

@@ -28,3 +28,8 @@ tasks.register('zoneTest', JavaExec) {
 check.dependsOn zoneTest
 sourceSets.main.java.exclude('**/NeoClient.java','**/MenuIntegration.java','**/OptionalLightMixin.java')
 sourceSets.main.java.exclude('**/ExplosionMixin.java')
+// Include the project's licence and third-party scope notice in every distribution.
+tasks.named('processResources') {
+    from(rootProject.file('../../LICENSE'))
+    from(rootProject.file('../../LICENSE-NOTICE.md'))
+}

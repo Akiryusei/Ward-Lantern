@@ -15,7 +15,7 @@ Use **one** matching JAR per game instance. Use the same exact build on both sid
 
 ## Identifying the correct build
 
-Use the [six reviewed SHA-256 fingerprints](qa/reviewed-1.0.0.json). The [original frozen manifest](qa/official-1.0.0.json) is archival; only Forge 1.20.1 was superseded by [RC2](qa/FORGE-1.20.1-RC2.md). Older private 1.0.0 files, including the Fabric 26.4.1 file with the same name, can have a different wire format. Keep the archived builds separate. The private 1.0.1 experiments predate this freeze and do not define a public upgrade sequence. Back up saves before testing. Keep worlds on the Minecraft version that created them.
+Use the [current MIT packaging SHA-256 fingerprints](qa/licensed-1.0.0.json). Those archives retain every reviewed class, resource, embedded dependency and loader field except the licence metadata and the addition of the two licence files. The [six human-reviewed fingerprints](qa/reviewed-1.0.0.json) are kept separately because the metadata update changes each archive hash; see [packaging verification](qa/LICENSE-PACKAGING-1.0.0.md). The [original frozen manifest](qa/official-1.0.0.json) is archival; only Forge 1.20.1 was superseded by [RC2](qa/FORGE-1.20.1-RC2.md). Older private 1.0.0 files, including the Fabric 26.4.1 file with the same name, can have a different wire format. Keep the archived builds separate. The private 1.0.1 experiments predate this freeze and do not define a public upgrade sequence. Back up saves before testing. Keep worlds on the Minecraft version that created them.
 
 ## What was checked
 

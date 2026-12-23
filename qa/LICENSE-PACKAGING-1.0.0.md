@@ -1,0 +1,11 @@
+# MIT distribution packaging — 1.0.0
+
+The owner selected MIT for project material they have the rights to license on 23 December 2026. All six loader descriptions now identify MIT. Each current distribution JAR contains the MIT text and a separate scope/third-party notice. The original source and future Gradle builds include the same notices. Existing installed test JARs, original review archives, release tags and gameplay code are unchanged.
+
+The inputs are the six exact [human-reviewed files](reviewed-1.0.0.json), including the corrected Forge 1.20.1 RC2. The deterministic [conversion tool](../tools/license-distribution.py) checks their SHA-256, rejects signatures or duplicate entries and modifies only the loader's license field; all other existing archive entry bytes are checked equal, including the MixinExtras nested JAR and its own MIT notice. The two new entries are LICENSE and LICENSE-NOTICE.md. All six output archives pass CRC, class version, native loader descriptor, recipe, JSON and entry-point checks. Running conversion again reproduced the same six archive bytes. No compiled class, texture, game logic, protocol or save format was changed.
+
+The [licensed fingerprints](licensed-1.0.0.json) identify the new packaging. The previous binary fingerprints still identify the actual human-tested builds, not the bytewise distinct MIT archives. This metadata-only change is not a new game version or new gameplay acceptance. Redistribution rights for Minecraft content and external dependencies remain separate from this license grant.
+
+## Runtime smoke after reconditioning
+
+The exact licensed JARs for Fabric 26.4.1 (Java 25), Forge 1.20.1 (Java 17) and NeoForge 1.21.1 (Java 21) were each loaded on their matching native disposable local dedicated server. Each completed startup, accepted creation of a Ward Lantern block and its registered block entity, and stopped cleanly. The Forge fixture also confirmed an active charged placed ward. These are three targeted loader smoke checks, not six fresh client playtests; the other three output archives were statically verified against their exact reviewed input. No personal Prism installation was replaced. Original test logs remain in the private local QA workspace.

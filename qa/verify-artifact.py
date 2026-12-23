@@ -5,12 +5,13 @@ p=argparse.ArgumentParser()
 p.add_argument('jar',type=Path);p.add_argument('loader',choices=('fabric','forge','neoforge'));p.add_argument('game',choices=('1.20.1','1.21.1','26.4.1'))
 p.add_argument('--frozen',action='store_true',help='Require the exact reviewed 1.0.0 artifact')
 p.add_argument('--reviewed',action='store_true',help='Require the human-reviewed candidate artifact')
+p.add_argument('--licensed',action='store_true',help='Require the MIT metadata-only distribution artifact')
 a=p.parse_args()
 if not __debug__: raise RuntimeError('Assertions required')
 digest=hashlib.sha256(a.jar.read_bytes()).hexdigest()
-if a.frozen and a.reviewed: p.error('Choose one artifact generation')
-if a.frozen or a.reviewed:
- builds=json.loads(Path(__file__).with_name('reviewed-1.0.0.json' if a.reviewed else 'official-1.0.0.json').read_text())
+if sum([a.frozen,a.reviewed,a.licensed])>1: p.error('Choose one artifact generation')
+if a.frozen or a.reviewed or a.licensed:
+ builds=json.loads(Path(__file__).with_name('licensed-1.0.0.json' if a.licensed else 'reviewed-1.0.0.json' if a.reviewed else 'official-1.0.0.json').read_text())
  if builds[a.loader+'-'+a.game]!={'jar':a.jar.name,'sha256':digest}:
   p.error('File name or SHA-256 differs from the frozen build')
 with zipfile.ZipFile(a.jar) as z:
@@ -31,6 +32,9 @@ with zipfile.ZipFile(a.jar) as z:
   meta=tomllib.loads(z.read('META-INF/'+('neoforge.mods.toml' if a.loader=='neoforge' else 'mods.toml')).decode())
   assert any(d['modId']=='wardlantern' and d['version']=='1.0.0' for d in meta['mods'])
   deps=meta['dependencies']['wardlantern'];assert any(d['modId']=='minecraft' and a.game in d['versionRange'] for d in deps)
+ if a.licensed:
+  assert (meta['license'] if a.loader=='fabric' else meta['license'])=='MIT'
+  for n in ('LICENSE','LICENSE-NOTICE.md'): assert z.read(n)==Path(__file__).resolve().parents[1].joinpath(n).read_bytes()
  for n in names:
   if n.startswith(('assets/wardlantern/','data/wardlantern/')) and n.endswith('.json'):json.loads(z.read(n))
  assert any(n.startswith('assets/wardlantern/lang/en_us') for n in names)

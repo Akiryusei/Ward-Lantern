@@ -1,0 +1,26 @@
+{
+  "fabric-1.20.1": {
+    "jar": "ward-lantern-1.0.0+fabric.1.20.1.jar",
+    "sha256": "8ac91777d32ce3245e468aeb1f57453a31028776c10d27fb2666f38b3ff27901"
+  },
+  "fabric-1.21.1": {
+    "jar": "ward-lantern-1.0.0+fabric.1.21.1.jar",
+    "sha256": "f098af53141cdc2c46430ffb73f7cbe1dec5e20e0f4d65143481f28fbedb54c7"
+  },
+  "fabric-26.4.1": {
+    "jar": "ward-lantern-1.0.0+fabric.26.4.1.jar",
+    "sha256": "03a9978c6914f941983faaa40bbe6e08ba4ec6a5f964f742fa21ee86d4b0898e"
+  },
+  "forge-1.20.1": {
+    "jar": "ward-lantern-1.0.0+forge.1.20.1.jar",
+    "sha256": "2c52c2ce8f02f839482b69d4da257d59e5f8853f5ed2a104d51626f1d0fbcff4"
+  },
+  "neoforge-1.21.1": {
+    "jar": "ward-lantern-1.0.0+neoforge.1.21.1.jar",
+    "sha256": "44f7640cbd56d363228bc531dfd7af2accc2c415a751a3b16c9ecf7429ab26fb"
+  },
+  "neoforge-26.4.1": {
+    "jar": "ward-lantern-1.0.0+neoforge.26.4.1.jar",
+    "sha256": "c247fa0e01862ea173e62debaa2aca1332e79bf25e0c6a06118ae6e0fca686f6"
+  }
+}

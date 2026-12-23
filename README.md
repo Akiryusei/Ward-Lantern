@@ -4,7 +4,7 @@
 
 A lantern that does more than light the way. Ward Lantern adds amethyst-powered defensive fields to Minecraft Java Edition. Bring one on a cave expedition, shelter your friends during a retreat, or place one beside your base. A field keeps hostile mobs at bay — until its integrity runs out.
 
-**Minecraft Java · 1.0.0 · Fabric / Forge / NeoForge**
+**Minecraft Java · 1.0.0 · Fabric / Forge / NeoForge · [MIT](LICENSE)**
 
 > This is a private review of the planned 1.0.0 release. The repository and download artifacts have not been made public. NeoForge 26.4.1 uses a beta loader.
 
@@ -122,7 +122,7 @@ The following exact combinations were used for the 1.0.0 review:
 | 26.4.1 | Fabric 0.20.1 | 0.170.1+26.4.1 | 25 |
 | 26.4.1 | NeoForge 26.4.1.4-beta | — | 25 |
 
-The [support matrix](SUPPORT-MATRIX.md) lists the exact review scope and [validated artifact fingerprints](qa/reviewed-1.0.0.json). Other Minecraft releases and loaders are not implied. Mod Menu integration is optional on Fabric. Held dynamic light depends on version-specific integrations; most cross-mod combinations are not part of this acceptance.
+The [support matrix](SUPPORT-MATRIX.md) lists the exact review scope and [MIT distribution fingerprints](qa/licensed-1.0.0.json) (the same reviewed bytecode and gameplay resources). Other Minecraft releases and loaders are not implied. [Packaging verification](qa/LICENSE-PACKAGING-1.0.0.md) explains the new hashes without claiming a new gameplay test. Mod Menu integration is optional on Fabric. Held dynamic light depends on version-specific integrations; most cross-mod combinations are not part of this acceptance.
 
 Back up your world before changing mod versions. Never downgrade a world to an earlier Minecraft version to try a Ward Lantern port.
 
@@ -149,7 +149,7 @@ These repair values are expressed in active-mode credits (20 per second active, 
 
 **The Forge 1.20.1 installer reports invalid slim/extra checksums. Is the mod broken?** This can happen before the mod loads because of a difference in the installer-generated compression output. Do not ignore installer checksum failures or change the game's required Java 17 runtime. The [local startup diagnosis](qa/FORGE-1.20.1-STARTUP.md) explains the verified repair.
 
-**Can I publish or redistribute this project?** Not yet. See the [rights notice](LICENSE-NOTICE.md) and [provenance](PROVENANCE.md). No open-source licence has been granted by this private review.
+**May I reuse or redistribute the code?** The original project material that Akiryusei has the rights to license is available under MIT. Keep the copyright and permission notice. Minecraft material and third-party dependencies retain their own terms; see the [rights notice](LICENSE-NOTICE.md) and [provenance](PROVENANCE.md). The repository itself remains private.
 
 ## Development
 
@@ -161,4 +161,4 @@ Read the [release review](qa/REVIEW-1.0.0.md), [Forge world-space correction](qa
 
 ---
 
-Ward Lantern is an unofficial Minecraft mod, not affiliated with Mojang or Microsoft. See [provenance and credits](PROVENANCE.md).
+**Copyright (c) 2026 Akiryusei.** Original software released under the [MIT License](LICENSE), subject to the [third-party rights notice](LICENSE-NOTICE.md). Ward Lantern is an unofficial Minecraft mod, not affiliated with Mojang or Microsoft. See [provenance and credits](PROVENANCE.md).
