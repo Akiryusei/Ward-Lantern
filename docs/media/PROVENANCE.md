@@ -1,0 +1,10 @@
+# Gameplay media provenance
+
+These images and GIF were captured in a newly generated, disposable Minecraft Java 26.4.1 world (seed 81742), Fabric Loader 0.20.1, Fabric API 0.170.1+26.4.1, running the accepted Ward Lantern 1.0.0 artifact SHA-256 `28af0c5049260e3a1edae941f206c11bddae60d0f17fa396629362c53151c7e5`. Identical artifact hashes were verified on the private local dedicated server and client. No personal world, profile or authenticated server was used. A small showcase lookout was built in-game on naturally generated frozen-ocean terrain. Hostiles were summoned in-game to demonstrate mechanics; the ward response itself uses unmodified released code. No AI-generated picture, fabricated overlay, texture export or asset redistribution is included.
+
+- `ward-in-action.png` (1440×810): real first-person frame, held Netherite Ward Lantern in 3D mode, Dome/Full display, zombie and husk at ward boundary, actual contact ripple and integrity HUD. The controlled encounter left the player at 20 HP while consuming integrity and fuel (wear 0→14, charge 114→113). The image is not a guarantee of immunity after depletion/breach.
+- `barrier-in-action.gif` (720×405, 54 sampled frames, 6 seconds, 9 fps, 2,057,316 bytes): actual gameplay recording of that encounter, resized and reduced to a looping GIF; no composited effects or simulated motion. The displayed contact, mob movement and integrity are in-game.
+- `placed-ward.png` (1440×810): actual third-person spectator camera view of a placed active Diamond Ward Lantern with Full/Dome display on the lookout at sunset. HUD hidden via normal game toggle.
+- `lantern-tiers.png` (1200×390): actual Creative/spectator showcase of the five inactive physical models, left to right Base, Gold, Diamond, Netherite, Creative; cropped to emphasize the lineup. Creative tier is not a Survival upgrade.
+
+All original captures and source video were kept in the separate private capture workspace. No repository push, publication, project code or existing screenshots were modified by this capture pass.

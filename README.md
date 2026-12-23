@@ -8,6 +8,8 @@ A lantern that does more than light the way. Ward Lantern adds amethyst-powered 
 
 > This is a private review of the planned 1.0.0 release. The repository and download artifacts have not been made public. NeoForge 26.4.1 uses a beta loader.
 
+![A player holding a Netherite Ward Lantern protects a snowy coastal camp at sunset while a zombie and husk approach the violet field.](docs/media/ward-in-action.png)
+
 ## Features
 
 - **Portable shelter:** hold a lantern in either hand or place it on a surface or hang it from a support. Activate it with a single input.
@@ -15,6 +17,8 @@ A lantern that does more than light the way. Ward Lantern adds amethyst-powered 
 - **Survival progression:** refill with amethyst and upgrade through gold, diamond and netherite. Fuel and integrity are separate resources.
 - **Adjustable visuals:** Cube or Dome shape, five field display modes, an independent ground outline, 2D and 3D held models, and optional stylized impact effects.
 - **Designed around server rules:** clients can customize presentation, while the server owns field shape, recharge policy and protection. A separate Creative-only lantern offers infinite fuel and integrity where authorised.
+
+![A placed Ward Lantern creates a dome around a snowy coastal campsite at sunset.](docs/media/placed-ward.png)
 
 ## Getting started
 
@@ -33,6 +37,8 @@ Hold the lantern and press **G**. Keep it equipped to maintain the field, or pla
 Each amethyst shard restores up to 40 of the lantern's 120 fuel capacity. You can also refill in a crafting grid with one shard. In Auto mode, a held lantern can consume shards from your inventory as needed. For manual feeding, use an amethyst shard with the lantern in your other hand; placed lanterns accept right-click feeding.
 
 ### Progression
+
+![Five lantern variants on stone blocks, from the left: Base, Gold, Diamond, Netherite, and Creative.](docs/media/lantern-tiers.png)
 
 | Lantern | Upgrade from previous tier | Radius | Integrity | Passive time on full fuel* |
 |:--|:--|--:|--:|--:|
@@ -59,6 +65,10 @@ A separate Creative Ward Lantern is available through the Creative inventory, no
 The keyboard bindings are configurable in Minecraft's Controls menu. Opening inventory does not intentionally disable protection; removing the ward from the equipped slot does.
 
 ## Protection and integrity
+
+![A real six-second sequence of a hostile encounter against the carried ward, with the shield's contact feedback and integrity meter.](docs/media/barrier-in-action.gif)
+
+*Captured in Minecraft Java 26.4.1 on the reviewed Fabric build. See [media provenance](docs/media/PROVENANCE.md).*
 
 The shield can intercept many vanilla hostile attacks originating outside it: pursuing mobs, hostile arrows, several other projectiles, Warden sonic booms, certain harmful splash/cloud effects and external explosions. Attacks consume integrity; stronger enemies and effects can break the field quickly. Carried and placed wards use the same boundary rules.
 
