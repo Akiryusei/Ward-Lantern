@@ -22,10 +22,10 @@ abstract class GripSwapMixin {
         if (player==null) return;
         var main=player.getMainHandItem();var off=player.getOffhandItem();
         if (main.getItem() instanceof WardLantern.Lamp || mainHandItem.getItem() instanceof WardLantern.Lamp) {
-            mainHandItem=main;mainHandHeight=1;
+            if(main.getItem() instanceof WardLantern.Lamp && mainHandItem.getItem()==main.getItem()) mainHandItem=main;
         }
         if (off.getItem() instanceof WardLantern.Lamp || offHandItem.getItem() instanceof WardLantern.Lamp) {
-            offHandItem=off;offHandHeight=1;
+            if(off.getItem() instanceof WardLantern.Lamp && offHandItem.getItem()==off.getItem()) offHandItem=off;
         }
     }
 }

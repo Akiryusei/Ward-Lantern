@@ -19,6 +19,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ItemInHandRenderer.class)
 abstract class GripMixin {
+    @Inject(method="renderArmWithItem",at=@At("HEAD"))
+    private void wardlantern$begin(AbstractClientPlayer player,float partial,float pitch,InteractionHand hand,float swing,ItemStack stack,float equip,
+                                  PoseStack pose,MultiBufferSource out,int light,CallbackInfo ci){
+        WardClient.beginHand(player,hand==InteractionHand.MAIN_HAND?player.getMainArm():player.getMainArm().getOpposite());
+    }
+    @Inject(method="renderArmWithItem",at=@At("RETURN"))
+    private void wardlantern$end(AbstractClientPlayer player,float partial,float pitch,InteractionHand hand,float swing,ItemStack stack,float equip,
+                                  PoseStack pose,MultiBufferSource out,int light,CallbackInfo ci){WardClient.endHand();}
     @Inject(method="renderArmWithItem",at=@At(value="INVOKE",shift=At.Shift.AFTER,
             target="Lnet/minecraft/client/renderer/ItemInHandRenderer;renderItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"))
     private void wardlantern$grip(AbstractClientPlayer player,float partial,float pitch,InteractionHand hand,float swing,ItemStack stack,float equip,

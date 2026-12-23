@@ -1,9 +1,5 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "minecraft:item/soul_lantern",
-    "layer1": "wardlantern:item/creative_ward_lantern_dim"
-  },
+  "parent": "wardlantern:item/creative_ward_lantern_dim",
   "overrides": [
     {
       "predicate": {

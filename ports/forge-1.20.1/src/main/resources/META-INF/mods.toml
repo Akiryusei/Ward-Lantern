@@ -3,7 +3,7 @@ loaderVersion="[47,48)"
 license="All rights reserved"
 [[mods]]
 modId="wardlantern"
-version="1.0.0"
+version="1.0.1"
 displayName="Ward Lantern"
 description='''Survival and Creative ward lanterns.'''
 [[dependencies.wardlantern]]

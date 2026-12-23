@@ -21,7 +21,7 @@ final class Settings {
         return props;
     }
 
-    static Zone.Shape shape = Zone.Shape.DOME;
+    static Zone.Shape shape = Zone.Shape.CUBE;
     static int regenDelay = 160, regenInterval = 40;
 
     private static String options(Recharge mode, Zone.Shape zone, int delay, int interval) {
@@ -53,11 +53,11 @@ final class Settings {
     }
 
     static void loadServer() {
-        var props = read("server", options(Recharge.AUTO, Zone.Shape.DOME, 160, 40));
+        var props = read("server", options(Recharge.AUTO, Zone.Shape.CUBE, 160, 40));
         try { recharge = Recharge.valueOf(props.getProperty("recharge", "MANUAL").strip()); }
         catch (IllegalArgumentException e) { recharge = Recharge.MANUAL; }
-        try { shape = Zone.Shape.valueOf(props.getProperty("shape", "DOME").strip()); }
-        catch (IllegalArgumentException e) { shape = Zone.Shape.DOME; }
+        try { shape = Zone.Shape.valueOf(props.getProperty("shape", "CUBE").strip()); }
+        catch (IllegalArgumentException e) { shape = Zone.Shape.CUBE; }
         regenDelay = ticks(props, "regenDelayTicks", 160);
         regenInterval = ticks(props, "regenIntervalTicks", 40);
         System.getLogger("wardlantern").log(System.Logger.Level.INFO,

@@ -18,7 +18,8 @@
   "client": [
     "WardPostAccess",
     "GripMixin",
-    "GripSwapMixin"
+    "GripSwapMixin",
+    "HeldLayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

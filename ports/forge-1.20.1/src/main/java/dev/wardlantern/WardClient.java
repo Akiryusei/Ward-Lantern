@@ -44,6 +44,60 @@ public final class WardClient  {
         return new RequestRules.Action(policy.session(), ++sequence, value);
     }
     private int brokenUntil;
+    private record HandModel(net.minecraft.world.entity.LivingEntity owner, HumanoidArm arm) {}
+    private static final ThreadLocal<HandModel> renderHand = new ThreadLocal<>();
+    public static void beginHand(net.minecraft.world.entity.LivingEntity owner, HumanoidArm arm) { renderHand.set(new HandModel(owner,arm)); }
+    public static void endHand() { renderHand.remove(); }
+    private enum HudMode { AUTO, ALWAYS, OFF }
+    private HudMode hudMode=HudMode.AUTO;
+    private record Reading(net.minecraft.world.item.Item item,int fuel,int integrity,int maximum) {}
+    private record Notice(Vec3 origin,int remaining,int maximum,boolean broken,int at) {}
+    private Notice notice;
+    private Reading mainReading,offReading;
+    private int selectedReading=-1;
+    private final Map<BlockPos,Reading> nearbyReadings=new HashMap<>();
+    private static final int NOTICE_HOLD=40, NOTICE_FADE=12;
+    void switchHud(){hudMode=HudMode.values()[(hudMode.ordinal()+1)%HudMode.values().length];save();}
+    Component hudLabel(){return label("hud",label("hud."+hudMode.name()));}
+    private void resetHud(){notice=null;mainReading=null;offReading=null;selectedReading=-1;nearbyReadings.clear();}
+    private void report(Vec3 origin,int remaining,int maximum,boolean broken){
+        if(maximum<=0)return;
+        var p=Minecraft.getInstance().player;
+        if(p==null)return;
+        if(notice!=null&&tick-notice.at()<NOTICE_HOLD+NOTICE_FADE&&origin!=null){
+            if(notice.origin()==null)return;
+            if(notice.origin().distanceToSqr(p.position())<origin.distanceToSqr(p.position()))return;
+        }
+        notice=new Notice(origin,remaining,maximum,broken,tick);
+    }
+    private Reading reading(ItemStack item){return item.getItem() instanceof Lamp l&&!l.creativeOnly()?new Reading(l,fuel(item),integrity(item),l.strength):null;}
+    private void compare(Reading old,Reading next,Vec3 origin){
+        if(old!=null&&next!=null&&old.item()==next.item()&&(next.fuel()>old.fuel()||next.integrity()>old.integrity()))
+            report(origin,next.integrity(),next.maximum(),false);
+    }
+    private void scanReadings(Minecraft mc){
+        var p=mc.player;int slot=p.getInventory().selected;
+        Reading main=reading(p.getMainHandItem()),off=reading(p.getOffhandItem());
+        if(selectedReading==slot)compare(mainReading,main,null);
+        compare(offReading,off,null);mainReading=main;offReading=off;selectedReading=slot;
+        // Scan only already-loaded neighboring chunks, every ten ticks. No block scan or chunk loading.
+        if(tick%10!=0)return;
+        Map<BlockPos,Reading> now=new HashMap<>();
+        var cp=p.chunkPosition();
+        for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
+            var chunk=mc.level.getChunkSource().getChunk(cp.x+dx,cp.z+dz,net.minecraft.world.level.chunk.ChunkStatus.FULL,false);
+            if(chunk==null)continue;
+            for(var be:chunk.getBlockEntities().values())if(be instanceof Stand stand && !stand.creativeOnly() && stand.syncedFuel>=0&&stand.syncedIntegrity>=0&&stand.getBlockState().getBlock().asItem() instanceof Lamp lamp){
+                Vec3 origin=stand.origin();double r=lamp.radius+2;
+                if(origin.distanceToSqr(p.position())>r*r)continue;
+                var next=new Reading(lamp,stand.syncedFuel,stand.syncedIntegrity,lamp.strength);
+                compare(nearbyReadings.get(stand.getBlockPos()),next,origin);
+                now.put(stand.getBlockPos(),next);
+            }
+        }
+        nearbyReadings.clear();nearbyReadings.putAll(now);
+    }
+
 
     void cycle() {
         mode = Mode.values()[(mode.ordinal() + 1) % Mode.values().length];
@@ -82,7 +136,7 @@ public final class WardClient  {
         return "# Ward display options are ADAPTIVE, FULL, OUTLINE, DOTS and OFF.\ndome=" + mode
                 + "\ngroundOutline=" + outline
                 + "\n# Use SPRITE or MODEL.\nitem=" + (volume ? "MODEL" : "SPRITE")
-                + "\n# Disable if another first-person renderer supplies hands.\ngrip=" + grip + "\n" + fun.serialize();
+                + "\n# AUTO displays temporary integrity after changes. ALWAYS or OFF.\nintegrityHud="+hudMode+"\n# Disable if another first-person renderer supplies hands.\ngrip=" + grip + "\n" + fun.serialize();
     }
 
     private void save() {
@@ -106,6 +160,8 @@ public final class WardClient  {
     public static boolean lit(ItemStack item) {
         var world = Minecraft.getInstance().level;
         if (world == null || item.isEmpty()) return false;
+        HandModel hand=renderHand.get();
+        if(hand!=null)return handLit(hand.owner(),hand.arm(),item);
         for (var entry : shells.entrySet()) {
             var field = entry.getValue();
             if (field.closing >= 0 || entry.getKey().entity == 0) continue;
@@ -115,32 +171,32 @@ public final class WardClient  {
         return false;
     }
 
+    private static int alpha(int argb,float fade){return ((int)((argb>>>24)*fade)<<24)|(argb&0xffffff);}
     private void carriedMeter(GuiGraphics gui) {
         var p = Minecraft.getInstance().player;
-        if (p == null) return;
+        if (p == null || hudMode==HudMode.OFF) return;
         var field = shells.get(new Source(p.getId(), Vec3.ZERO));
-        boolean broken = tick < brokenUntil;
-        if (!broken && (field == null || field.closing >= 0)) return;
-        int x = gui.guiWidth() / 2 - 40;
-        int y = gui.guiHeight() - 53;
-        if (!broken && p.isCreative() && WardLantern.creativeLamp(p.getItemInHand(field.arm==p.getMainArm() ? net.minecraft.world.InteractionHand.MAIN_HAND : net.minecraft.world.InteractionHand.OFF_HAND))) {
-            gui.drawString(Minecraft.getInstance().font, Component.literal("∞"), x+38,y-4,0xffa4fbfd); return;
+        boolean broken=false;
+        int total=0,count=0;float fade=1;
+        if(hudMode==HudMode.ALWAYS&&field!=null&&field.closing<0){total=field.maximum;count=field.remaining;}
+        else if(notice!=null){int age=tick-notice.at();if(age>=NOTICE_HOLD+NOTICE_FADE)return;
+            if(notice.origin()!=null&&p.position().distanceToSqr(notice.origin())>49)return;
+            total=notice.maximum();count=notice.remaining();broken=notice.broken();fade=age<=NOTICE_HOLD?1:(NOTICE_HOLD+NOTICE_FADE-age)/(float)NOTICE_FADE;
         }
-        int total = broken ? 12 : field.maximum;
-        int count = broken ? 0 : field.remaining;
+        if(total<=0)return;
+        int x = gui.guiWidth() / 2 - 40;
+        int y = gui.guiHeight() - 80;
         int color = count * 3 <= total ? 0xffff8c81 : 0xffc2a0ff;
-        gui.fill(x - 2, y - 2, x + 82, y + 6, broken ? 0xff7c252e : 0xe3191424);
+        gui.fill(x - 2, y - 2, x + 82, y + 6, alpha(broken ? 0xff7c252e : 0xe3191424,fade));
         for (int i = 0; i < total; i++) {
             int left = x + i * 82 / total;
             int right = x + (i + 1) * 82 / total - (total > 16 ? 1 : 2);
-            gui.fill(left, y, right, y + 4, i < count ? color : 0xff49394e);
-            if (i < count) gui.fill(left, y, right, y + 1, 0xfff2eaff);
+            gui.fill(left, y, right, y + 4, alpha(i < count ? color : 0xff49394e,fade));
+            if (i < count) gui.fill(left, y, right, y + 1, alpha(0xfff2eaff,fade));
         }
-        if (broken) {
-            for (int i = -4; i <= 4; i++) {
-                gui.fill(x + 40 + i, y + 1 + i, x + 42 + i, y + 3 + i, 0xffffae97);
-                gui.fill(x + 40 + i, y + 1 - i, x + 42 + i, y + 3 - i, 0xffffae97);
-            }
+        if (broken) for (int i = -4; i <= 4; i++) {
+            gui.fill(x + 40 + i, y + 1 + i, x + 42 + i, y + 3 + i, alpha(0xffffae97,fade));
+            gui.fill(x + 40 + i, y + 1 - i, x + 42 + i, y + 3 - i, alpha(0xffffae97,fade));
         }
     }
 
@@ -211,6 +267,7 @@ public final class WardClient  {
         instance=new WardClient();
         var props=Settings.read("client",instance.options());
         instance.fun.load(props);
+        try{instance.hudMode=HudMode.valueOf(props.getProperty("integrityHud","AUTO").strip());}catch(IllegalArgumentException ignored){instance.hudMode=HudMode.AUTO;}
         try{instance.mode=Mode.valueOf(props.getProperty("dome","ADAPTIVE").strip());}catch(IllegalArgumentException ignored){instance.mode=Mode.ADAPTIVE;}
         instance.outline=Boolean.parseBoolean(props.getProperty("groundOutline","true").strip());
         grip=Boolean.parseBoolean(props.getProperty("grip","true").strip());
@@ -242,12 +299,13 @@ public final class WardClient  {
         if(Minecraft.getInstance().screen instanceof WardScreen screen)screen.updatePolicy();
     }
     static void receive(View v){if(instance!=null&&v.cue()>=0&&v.cue()<Cue.values().length)instance.receiveView(v);}
-    private void leave(ClientPlayerNetworkEvent.LoggingOut e){shells.clear();policy=null;brokenUntil=0;InkImpact.reset();}
+    private void leave(ClientPlayerNetworkEvent.LoggingOut e){shells.clear();policy=null;brokenUntil=0;resetHud();InkImpact.reset();}
     private void tick(TickEvent.ClientTickEvent e){
         Minecraft mc=Minecraft.getInstance();
         if(e.phase!=TickEvent.Phase.END||mc.level==null||mc.player==null||mc.isPaused())return;
-        if(lastLevel!=mc.level){shells.clear();fun.reset();lastLevel=mc.level;}
+        if(lastLevel!=mc.level){shells.clear();fun.reset();resetHud();lastLevel=mc.level;}
         tick++;
+        scanReadings(mc);
         shells.values().removeIf(s->tick-s.seen>16||s.closing>=0&&tick-s.closing>=CLOSE);
         shells.values().forEach(s->s.waves.removeIf(w->tick-w.start>=13));
         while(configure.consumeClick())if(mc.screen==null)mc.setScreen(new WardScreen(null));
@@ -265,6 +323,9 @@ public final class WardClient  {
         Shell s = shells.get(key);
         Cue cue = Cue.values()[v.cue()];
         var player = Minecraft.getInstance().player;
+        if(player!=null&&(player.getId()==v.entity()||v.entity()==0&&player.position().distanceToSqr(v.origin())<=Math.pow(v.radius()+2,2))&&
+                (cue==Cue.HIT||cue==Cue.BREAK||cue==Cue.REFILL||cue==Cue.SYNC&&s!=null&&v.integrity()>s.remaining))
+            report(v.entity()==0?v.origin():null,v.integrity(),v.strength(),cue==Cue.BREAK);
         if (player != null && player.getId() == v.entity()) {
             if (cue == Cue.BREAK) brokenUntil = tick + 26;
             if (cue == Cue.OPEN) brokenUntil = 0;
