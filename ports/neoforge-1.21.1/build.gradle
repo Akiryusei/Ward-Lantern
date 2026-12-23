@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.151'
 }
 group = 'dev.wardlantern'
-version = '1.0.0-beta.1+mc1.21.1-neoforge'
+version = '1.0.1-beta.1+mc1.21.1-neoforge'
 base { archivesName = 'ward-lantern' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 repositories { mavenCentral() }

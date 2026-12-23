@@ -55,7 +55,7 @@ final class WardScreen extends Screen {
         tips.clear();
         shape = recharge = null;
         x = minecraft.level == null ? (width-288)/2 : Math.max(4, width/2-294);
-        y = Math.max(2, (height-184)/2);
+        y = Math.max(2, (height-207)/2);
         var settings = WardClient.instance;
         for (int i = 0; i < TABS.length; i++) {
             int tab = i;
@@ -71,6 +71,7 @@ final class WardScreen extends Screen {
             row(1, "outline", settings::outlineLabel, settings::switchOutline);
             row(2, "item", settings::itemLabel, settings::switchItem);
             row(3, "grip", () -> label("grip", state(WardClient.grip)), settings::switchGrip);
+            row(4, "hud", settings::hudLabel, settings::cycleHud);
         } else if (page == 1) {
             for (var option : FunEffects.Option.values())
                 row(option.ordinal(), option.key, () -> label(option.key, option==FunEffects.Option.FRAMES ? label("frames."+settings.fun.frames().name()) : state(settings.fun.on(option))),
@@ -89,7 +90,7 @@ final class WardScreen extends Screen {
             control(10, 128, 268, label("interval"), "interval", b -> {});
             updatePolicy();
         }
-        control(10, 156, 268, Component.translatable("gui.done"), "done", b -> onClose());
+        control(10, 179, 268, Component.translatable("gui.done"), "done", b -> onClose());
         if (minecraft.level != null && minecraft.getConnection()!=null)
             PacketDistributor.sendToServer(new ReadPolicy(true));
     }
@@ -111,7 +112,7 @@ final class WardScreen extends Screen {
 
     @Override public void render(GuiGraphics gui,int mouseX,int mouseY,float delta) {
         renderBackground(gui,mouseX,mouseY,delta);
-        gui.fill(x, y, x + 288, y + 184, 0xf5161323);
+        gui.fill(x, y, x + 288, y + 207, 0xf5161323);
         gui.fill(x, y, x + 288, y + 2, 0xffb697ff);
         gui.drawCenteredString(font, title, x + 144, y + 11, 0xfff0e2ff);
         int accent = page == 2 ? 0xffefca83 : 0xffa4efea;

@@ -61,5 +61,10 @@
   "wardlantern.settings.mode.OFF": "Off",
   "wardlantern.settings.frames.OFF": "Off",
   "wardlantern.settings.frames.HITS_AND_BREACH": "Hits and Breach",
-  "wardlantern.settings.frames.BREACH_ONLY": "Breach Only"
+  "wardlantern.settings.frames.BREACH_ONLY": "Breach Only",
+  "wardlantern.settings.hud": "Integrity HUD · %s",
+  "wardlantern.settings.hud.AUTO": "Auto",
+  "wardlantern.settings.hud.ALWAYS": "Always",
+  "wardlantern.settings.hud.OFF": "Off",
+  "wardlantern.settings.hud.tip": "Client only. Auto shows integrity for two seconds after a nearby hit, repair or refill, then fades. Always keeps the carried active ward visible. Off hides the temporary bar. Default: Auto."
 }

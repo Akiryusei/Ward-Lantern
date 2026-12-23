@@ -224,7 +224,7 @@ public final class WardLantern {
         PacketDistributor.sendToPlayer(p, new Policy(Settings.recharge == Settings.Recharge.AUTO, canEdit(p), Settings.shape == Zone.Shape.CUBE, session.id));
     }
 
-    enum Cue { SYNC, OPEN, HIT, REFILL, CLOSE, EMPTY, BREAK, REMOVE }
+    enum Cue { SYNC, OPEN, HIT, REFILL, CLOSE, EMPTY, BREAK, REMOVE, METER }
     // A stationary source uses entity zero and the block center as its identity.
     record View(int entity, Vec3 origin, int radius, int integrity, int strength, Vec3 normal, HumanoidArm arm, int cue, boolean cube, boolean belt, boolean protectedViewer)
             implements CustomPacketPayload {
@@ -290,7 +290,7 @@ public final class WardLantern {
         writeVec(b,v.normal());b.writeEnum(v.arm());b.writeVarInt(v.cue());b.writeBoolean(v.cube());b.writeBoolean(v.belt());b.writeBoolean(v.protectedViewer());
     },b->new View(b.readVarInt(),readVec(b),b.readVarInt(),b.readVarInt(),b.readVarInt(),readVec(b),b.readEnum(HumanoidArm.class),b.readVarInt(),b.readBoolean(),b.readBoolean(),b.readBoolean()));
     private void payloads(RegisterPayloadHandlersEvent event){
-        var registrar=event.registrar("1");
+        var registrar=event.registrar("2");
         registrar.playToClient(Policy.TYPE,StreamCodec.composite(
             ByteBufCodecs.BOOL,Policy::auto,ByteBufCodecs.BOOL,Policy::editable,ByteBufCodecs.BOOL,Policy::cube,ByteBufCodecs.VAR_LONG,Policy::session,Policy::new),
             (v,c)->WardClient.receivePolicy(v));
