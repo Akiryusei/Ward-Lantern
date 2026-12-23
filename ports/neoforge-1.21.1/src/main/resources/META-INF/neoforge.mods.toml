@@ -3,7 +3,7 @@ loaderVersion="[1,)"
 license="All Rights Reserved"
 [[mods]]
 modId="wardlantern"
-version="1.0.1-beta.1+mc1.21.1-neoforge"
+version="1.0.0"
 displayName="Ward Lantern"
 description="Carry or place a Soul Lantern ward powered by amethyst."
 logoFile="assets/wardlantern/icon.png"

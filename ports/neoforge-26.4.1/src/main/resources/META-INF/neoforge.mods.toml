@@ -3,7 +3,7 @@ loaderVersion="[1,)"
 license="All rights reserved"
 [[mods]]
 modId="wardlantern"
-version="1.0.1-beta.1+26.4.1"
+version="1.0.0"
 displayName="Ward Lantern"
 description="Carry or place an amethyst-powered ward."
 [[mixins]]

@@ -20,7 +20,8 @@
     "OptionalLightMixin",
     "GripMixin",
     "GripSwapMixin",
-    "ItemPropertiesAccessor"
+    "ItemPropertiesAccessor",
+    "LanternRenderMixin"
   ],
   "injectors": {
     "defaultRequire": 1

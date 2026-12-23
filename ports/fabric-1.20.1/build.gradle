@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'dev.wardlantern'
-version = '1.0.1+1.20.1-fabric'
+version = '1.0.0+fabric.1.20.1'
 repositories {
     mavenCentral()
     maven { url = 'https://maven.terraformersmc.com/releases/' }

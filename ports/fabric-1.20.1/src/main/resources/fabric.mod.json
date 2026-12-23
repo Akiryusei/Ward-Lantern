@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "wardlantern",
-  "version": "1.0.1+1.20.1-fabric",
+  "version": "1.0.0",
   "name": "Ward Lantern",
   "icon": "assets/wardlantern/icon.png",
   "description": "Carry or place a Soul Lantern ward powered by amethyst.",

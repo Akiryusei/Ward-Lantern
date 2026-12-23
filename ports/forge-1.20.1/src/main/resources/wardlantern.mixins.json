@@ -19,7 +19,10 @@
     "WardPostAccess",
     "GripMixin",
     "GripSwapMixin",
-    "HeldLayerMixin"
+    "HeldLayerMixin",
+    "CreativeListenerMixin",
+    "CreativeOpenMixin",
+    "CreativeUpdateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

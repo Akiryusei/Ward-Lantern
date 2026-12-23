@@ -1,29 +1,24 @@
-# Ward Lantern 1.0 family — private installation and support matrix
-**Install exactly one JAR.** Match Minecraft version AND loader; use the same target on both sides. A remapped Fabric build, Forge and NeoForge are not interchangeable. Never open a newer world in an older Minecraft version. Use a fresh profile or a backup copy. The `stable` ZIP contains the single accepted modern reference. The `playtest` ZIP, contains the separate experimental alternatives, not five co-installable dependencies. No publication has taken place.
- 
-| Game | Loader and runtime tested | Current standing | Evidence and limits |
-|---|---|---|---|
-| 26.4.1 | Fabric Loader 0.20.1, Fabric API 0.170.1+26.4.1, Java 25 | Accepted reference; local 1.0.0 | All 194 payload entries compared with accepted 0.4.9: only the version metadata changed. Clean rebuild identical. Real client and server: Warden 20 HP standing still with the ward vs 5 HP and knockback without it; witch, hostile/beneficial clouds, drowned trident, outbound arrow and fall-damage controls. Fourteen dome/cube explosion cases passed. Optional mods not freshly retested on 1.0. |
-| 1.21.1 | Fabric Loader 0.16.14, Fabric API 0.116.12+1.21.1, Java 21 | Private playtest | Exact final remapped JAR on both client and dedicated server. Zombie, held G/E, 3D held model, opted-in ink on the rendered scene, K and hover; placed shard 0→40 and sword-click on; external vs internal TNT, pig/blocks and measured repair. Warden A/B: ward on 20 HP and no recoil through two strikes; ward off 5 HP with recoil. Exterior poison cloud, internal cloud, ward off and incoming witch projectile checked separately. Optional mods, migration from old item aliases and full camera coverage not qualified. |
-| 1.20.1 | Fabric Loader 0.16.14, Fabric API 0.92.2+1.20.1, Java 17 | Private playtest | Legacy NBT, registry and renderer adapters. G and E retained protection and the same activation stamp during four zombie hits (wear 2/4/6/8, player 20 HP); the corrected right/left 3D grip was captured in the real client. Server-side explosion/repair controls were also run on the preceding non-grip build. Full scene shader not visually qualified on this target. No 1.20 equivalent for every modern vanilla slot and mob. |
-| 1.20.1 | Forge 47.4.32, Java 17 | Private playtest | Native Forge registries/network/explosion and actual production reobfuscation. Do not install the `-unobfuscated` development artifact. Production Forge G/K, zombie z2→3.88, placed real clicks on/off, Creative permissions → Survival, verified native 3D grip left/right and recorded full-screen ink. Exterior TNT caused 6 wear once; interior glass and cow intact. No live Warden/potion, Curios or shader-pack validation here. |
-| 1.21.1 | NeoForge 21.1.268, Java 21 | Private playtest | Native events, network and client. NeoForge changes mob spawn and explosive callbacks compared to Fabric on the same game version. Exact official production client/server G/E, player 20 HP and wear 2→4, sword right-click on a placed lamp, menu K and hover. External TNT preserved interior glass but broke exterior glass (6 wear); disabled control broke both. Skeleton arrow interception cost 2 wear. Loading a Warden/witch/cloud is not proof of each effect. |
-| 26.4.1 | NeoForge 26.4.1.4-beta, Java 25 | Experimental (beta loader) | Standalone NeoForge official installer/production server passed external TNT. Actual client loaded the exact JAR through ModDevGradle with no source mod and connected to its local exact-JAR server: G, E, wear 8, player 20 HP; on actual removal health fell to 6.5. Inactive wear 4→2. No consumer-launcher client test. The Fabric-only Traveler's Lantern BODY hook is not a NeoForge integration. |
- 
-## Scope
-No claim for adjacent versions, modern Forge, third-party belts/holding mods on backports, Iris/shader packs, coloured cast lighting or every modded threat. On older versions, missing vanilla mobs/equipment slots are not artificially backported. An untested optional mod does not turn a verified standalone configuration into a verified modpack.
- 
-For future work run `python3 qa/shared-contract.py`, use the packaging gate per JAR, then follow `qa/PORT-GATES.md`. This is a private static build, not a hosted game/server. No installer, upstream game libraries, cached worlds or credentials are bundled.
+# Ward Lantern 1.0.0 · support matrix
 
-## Proof index (local QA workspace, not checked into Git)
-- Fabric 26.4.1: `ports/fabric-26.4.1/evidence/payload-comparison.txt`, `blast-results.txt`, `threat-visual-server.log` and `warden-final-{on,off}.mp4`. The Warden did not attack in the first generic test; the separate successful comparison is the one counted.
-- Fabric 1.21.1: `evidence/production-154509` (G/E, graphically captured impact & menu); `production-154716` (right click & recharge); `blast-reg-1545` (controlled explosion/repair); `production-155403/THREATS.md` (real Warden and cloud player controls).
-- Fabric 1.20.1: `grip-pose-candidate/build` for the final artifact; `evidence/production-155515` for matched-client/server receipts, final 3D grips and play. The ordinary legacy base and the earlier grip test remain in separate directories; do not install those at the same time.
-- NeoForge 1.21.1: `ports/neoforge-1.21.1/PORT.md`; `evidence/client-jars.sha256`, `client-server.log`, `attack-server.log`, `inventory.png`, `settings.png`. A forced clean packaging run matched the measured JAR.
-- NeoForge 26.4.1: `PORT-STATUS.md`, `evidence/native-install.log`, `native-server.log`, `jar-server.log`, `inventory-protection.png`. The NeoForge loader itself is beta. Exact client JAR tested via a development launcher; exact native standalone server tested separately.
- 
-Private playtest does not mean every item model, tier, crafting recipe, optional belt, accessibility setting, modded attack, multiplayer overlap, world version migration, shader pack or physical audio device has been qualified on all five alternatives. Do not copy the full modern compatibility list onto those builds. None has a fresh human playtest until the owner runs it.
+**Private build for human review, 23 December 2026.** The first public version is reserved as **1.0.0** across all six targets. No public release has been made. The Fabric 26.4.1 reference was previously accepted. Human review of this exact set is pending, including the updated Fabric reference build.
 
-- Forge 1.20.1: final `PORT.md`, `evidence/forge-client-server.sha256`, `forge-test-jar.sha256`, `forge-ink-hit.mp4`, `forge-ink-frame.png`, `forge-grip-main.png`, `forge-grip-off.png` and `forge-{play-server,server}.log`. The two legacy Fabric builds also reproduce byte-for-byte from their sanitised source-only Git copies.
+| Minecraft Java | Loader | Fabric API | Java | Candidate JAR | Review scope |
+|---|---|---|---|---|---|
+| 1.20.1 | Fabric 0.16.14 | 0.92.2+1.20.1 | 17 | `ward-lantern-1.0.0+fabric.1.20.1.jar` | Corrected frame UVs and links |
+| 1.20.1 | Forge 47.4.32 | — | 17 | `ward-lantern-1.0.0+forge.1.20.1.jar` | Corrected frame, Creative sync, SRG production build |
+| 1.21.1 | Fabric 0.16.14 | 0.116.12+1.21.1 | 21 | `ward-lantern-1.0.0+fabric.1.21.1.jar` | Joined frame and panes, hand lighting |
+| 1.21.1 | NeoForge 21.1.268 | — | 21 | `ward-lantern-1.0.0+neoforge.1.21.1.jar` | Restored frame, hand lighting and Creative sync |
+| 26.4.1 | Fabric 0.20.1 | 0.170.1+26.4.1 | 25 | `ward-lantern-1.0.0+fabric.26.4.1.jar` | Fitted panes on the accepted composite design |
+| 26.4.1 | NeoForge 26.4.1.4-beta | — | 25 | `ward-lantern-1.0.0+neoforge.26.4.1.jar` | Experimental loader, fitted composite frame |
 
-This repository intentionally contains no JARs, log files or game captures. The private handoff checksums are listed at `qa/tested-artifacts.json`; this document does not expose a public release or download.
+Use **one** matching JAR per game instance. Use the same exact build on both sides. Fabric API is required only for Fabric. The Forge developer artifact with the `-unobfuscated` suffix must stay out of player installations.
+
+## Identifying the correct build
+
+Use the [six SHA-256 fingerprints](qa/official-1.0.0.json). Older private 1.0.0 files, including the Fabric 26.4.1 file with the same name, can have a different wire format. Keep the archived builds separate. The private 1.0.1 experiments predate this freeze and do not define a public upgrade sequence. Back up saves before testing. Keep worlds on the Minecraft version that created them.
+
+## What was checked
+
+The exact production JARs were loaded in six isolated offline Prism Launcher copies with fresh local Playground worlds. Checks cover first and third person, either hand, 2D and 3D, activation and placed lamps. Each matching standalone server also started on loopback and created a ward block while retaining explicit Dome, Manual and custom repair settings. See [visual review and limitations](qa/REVIEW-1.0.0.md) and [player guide](PLAYER-GUIDE.md).
+
+These checks cover the standalone versions listed. Full multiplayer scenarios, every hostile or explosion, old-world migration, optional belts, hand renderers, dynamic lights, resource packs, shader packs and physical GPU/audio combinations were not requalified. Existing server rules still own protection. The [broader test plan](qa/PORT-GATES.md) remains available for acceptance. Adjacent Minecraft and loader versions have no implied support.

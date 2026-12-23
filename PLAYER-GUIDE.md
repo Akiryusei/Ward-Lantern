@@ -1,6 +1,8 @@
 # Ward Lantern · player guide
 Choose a JAR **only** if both its Minecraft version AND loader match your instance. Install the same build and that loader's required dependencies on the client and the server. On Fabric 26.4.1 use Java 25, Fabric Loader 0.20.1 and Fabric API 0.170.1+26.4.1 (tested versions). Mod Menu and LambDynamicLights are optional. Start with a copied world and back up your save before changing versions. Never downgrade a world across Minecraft versions to try a port.
  
+New worlds use Cube. Existing explicit Dome settings and recharge preferences are retained. The AUTO integrity bar appears temporarily on hits, repairs and refills.
+
 ## First night
 1. At a crafting table, put a **normal lantern** in the centre and one amethyst shard above, below, left and right.
 2. Hold it in either hand. Press **G** (rebindable) to activate. A charged ward pushes hostile mobs outward; it is not an unlimited invulnerability effect.
@@ -11,7 +13,7 @@ Choose a JAR **only** if both its Minecraft version AND loader match your instan
  
 **Upgrade in a crafting grid:** Base + gold ingot → Gold; Gold + diamond → Diamond; Diamond + netherite ingot → Netherite. Radii: 3/3/4/5 blocks. Integrity: 12/16/24/36. The separate Creative model is not craftable; Infinite protection is reserved for authorised Creative users. It is not a Survival upgrade.
  
-**Display:** K opens settings; hover or use keyboard focus for hints. Ground outline has its own switch. Full-screen ink effects are opt-in: Off / Hits and Breach / Breach Only. Visibility settings never change the area actually protected by the server. Active glass glows violet; ordinary dynamic light illuminates nearby blocks without colouring them violet.
+**Display:** K opens settings; hover or use keyboard focus for hints. Ground outline has its own switch. Full-screen ink effects are opt-in: Off / Hits and Breach / Breach Only. Visibility settings never change the area actually protected by the server. Press V to switch between the 2D and 3D item. Active glass brightens. Placed wards light the surroundings. Held light on terrain depends on compatible optional lighting support. Older renderers can show darker glass at night.
  
 **What gets through?** A blast originating inside your camp can still hurt you. The ward absorbs incoming hostile projectiles, external Warden booms and external explosions; an external blast costs a field once, not once per block. It does not erase poison you already have, stop your own arrows going out, or protect against falling, hunger and lava. No promise covers every modded threat or shader pack.
 

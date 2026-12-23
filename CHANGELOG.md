@@ -1,3 +1,9 @@
+# 1.0.0 · first public version reserved, private review pending
+
+Restores the complete held lantern on older renderers and removes the narrow cyan seam on 26.4.1. Metal UVs stay on metal, the four panes meet the rim, and the links have open centres. The 1.21.1 ports resolve the active hand across slot updates. Forge 1.20.1 and NeoForge 1.21.1 now guard against passive Creative inventory echoes. The 2D resources, poses, fuel, repair, shape preferences and protection rules are retained. See [supported builds](SUPPORT-MATRIX.md).
+
+## Archived private history
+
 # 1.0.1 · private patch
 
 The older game versions now use a single unlayered side surface on their 2D item instead of overlapping sprite edges. Legacy hand rendering also uses the actual arm context to keep lighting stable during server updates. New worlds start with the Cube shape; existing Dome settings remain valid. AUTO integrity feedback appears temporarily for hits, recovery and amethyst refills. Keep both sides on the same patch. See [runtime coverage](qa/PATCH-1.0.1.md) and [tested hashes](qa/tested-artifacts-1.0.1.json).

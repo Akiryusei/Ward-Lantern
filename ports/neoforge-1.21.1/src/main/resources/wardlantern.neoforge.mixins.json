@@ -20,7 +20,11 @@
     "InkWorldMixin",
     "ItemPropertiesAccessor",
     "GripMixin",
-    "GripSwapMixin"
+    "GripSwapMixin",
+    "CreativeListenerMixin",
+    "CreativeOpenMixin",
+    "CreativeUpdateMixin",
+    "LanternRenderMixin"
   ],
   "injectors": {
     "defaultRequire": 1

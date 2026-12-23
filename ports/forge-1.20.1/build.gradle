@@ -3,7 +3,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[7.0,8)'
     id 'net.minecraftforge.renamer' version '1.1.8+'
 }
-version = '1.0.1+forge-1.20.1'
+version = '1.0.0+forge.1.20.1'
 group = 'dev.wardlantern'
 base.archivesName = 'ward-lantern'
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
@@ -38,3 +38,30 @@ renamer.classes(tasks.named('jar', Jar)) {
     archiveClassifier = ''
     mappings renamer.mixin.generatedMappings
 }
+
+// The Mixin processor also writes SRG mappings outside the Java class output.
+// A clean compile restored FROM-CACHE loses those mappings, leaving @Shadow
+// fields in the development namespace. Always generate the full mapping set.
+tasks.named('compileJava', JavaCompile) {
+    options.incremental = false
+    outputs.doNotCacheIf('Regenerate Forge Mixin SRG mappings') { true }
+}
+tasks.register('verifySrgFields') {
+    dependsOn 'renameJar'
+    doLast {
+        def production = layout.buildDirectory.file("libs/ward-lantern-${project.version}.jar").get().asFile
+        new java.util.zip.ZipFile(production).withCloseable { zip ->
+            def expected = [GripSwapMixin: ['f_109300_', 'f_109301_', 'f_109302_', 'f_109304_'],
+                            ContainerMixin: ['f_9743_']]
+            expected.each { name, fields ->
+                def entry = zip.getEntry("dev/wardlantern/mixin/${name}.class")
+                if (entry == null) throw new GradleException("Missing production mixin ${name}")
+                def pool = new String(zip.getInputStream(entry).bytes, 'ISO-8859-1')
+                if (!fields.every { pool.contains(it) }) {
+                    throw new GradleException("Missing production SRG fields in ${name}")
+                }
+            }
+        }
+    }
+}
+tasks.named('check') { dependsOn 'verifySrgFields' }

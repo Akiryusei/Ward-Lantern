@@ -11,3 +11,9 @@
 Build JDK and game runtime can differ: use a modern Gradle JDK plus the Java toolchains declared by the individual native build. No compiled wrapper JAR is stored in this source-only repo. Use verified official Gradle distributions from https://gradle.org/releases/. The Forge installable artifact is the reobfuscated JAR, not the named developer JAR. Test each real target in an isolated profile; see SUPPORT-MATRIX.md in the completed 1.0 tree.
 
 For Forge 1.20.1, install a Java 8 toolchain for Forge Renamer in addition to the Java 17 game toolchain. Run `gradle build renameJar`. Local absolute JDK paths were deliberately not included. Supply your own toolchain paths if Gradle does not discover them.
+
+## Frozen production builds
+
+From this repository run `python3 tools/lantern-frame.py` and `python3 qa/shared-contract.py`. The first command checks the generated meshes. Use `--write` only when intentionally regenerating them. Inside one port run `gradle clean build` (Forge uses `gradle clean build renameJar`). The output uses `ward-lantern-1.0.0+<loader>.<minecraft>.jar` and the mod metadata declares exactly 1.0.0. Forge compilation regenerates the annotation processor mappings and checks the five SRG shadow fields before passing the build.
+
+Compare the production hash with `qa/official-1.0.0.json` before using the test results. Run `python3 qa/verify-artifact.py --frozen <jar> <loader> <minecraft>` from the repository root for each artifact. Prior private 1.0.0 files may share a name with a different build.

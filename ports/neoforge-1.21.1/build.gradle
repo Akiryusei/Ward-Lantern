@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.151'
 }
 group = 'dev.wardlantern'
-version = '1.0.1-beta.1+mc1.21.1-neoforge'
+version = '1.0.0+neoforge.1.21.1'
 base { archivesName = 'ward-lantern' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 repositories { mavenCentral() }
@@ -26,5 +26,5 @@ tasks.register('zoneTest', JavaExec) {
     mainClass = 'dev.wardlantern.ZoneTest'
 }
 check.dependsOn zoneTest
-sourceSets.main.java.exclude('**/NeoClient.java','**/MenuIntegration.java','**/CreativeOpenMixin.java','**/CreativeUpdateMixin.java','**/CreativeListenerMixin.java','**/OptionalLightMixin.java')
+sourceSets.main.java.exclude('**/NeoClient.java','**/MenuIntegration.java','**/OptionalLightMixin.java')
 sourceSets.main.java.exclude('**/ExplosionMixin.java')

@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'dev.wardlantern'
-version = '1.0.1+26.4.1'
+version = '1.0.0+fabric.26.4.1'
 
 repositories {
     mavenCentral()
