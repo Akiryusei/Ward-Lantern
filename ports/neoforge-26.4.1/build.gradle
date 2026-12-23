@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.151'
 }
 group = 'dev.wardlantern'
-version = '1.0.0-beta.1+26.4.1'
+version = '1.0.1-beta.1+26.4.1'
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 neoForge {
     version = '26.4.1.4-beta'
@@ -38,5 +38,13 @@ neoForge.runs {
         gameDirectory = project.file("run-jar-client")
         loadedMods = []
         programArguments.addAll '--username','Rowan','--uuid','00000000000040008000000000000001','--accessToken','0','--width','1280','--height','720','--quickPlayMultiplayer','127.0.0.1:25901'
+    }
+}
+neoForge.runs {
+    client101 {
+        client()
+        gameDirectory = project.file("run-101-client")
+        loadedMods = []
+        programArguments.addAll '--username','Rowan','--uuid','00000000000040008000000000000001','--accessToken','0','--width','1280','--height','720','--quickPlayMultiplayer','127.0.0.1:25912'
     }
 }

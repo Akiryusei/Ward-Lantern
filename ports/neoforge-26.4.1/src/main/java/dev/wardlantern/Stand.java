@@ -102,6 +102,7 @@ final class Stand extends BlockEntity {
         if (!enabled) {
             boolean worn = !creativeOnly() && (stack.has(WEAR) || stack.has(BROKEN));
             boolean visiblyChanged = worn && Wards.repair(world, stack, false);
+            if (visiblyChanged) Wards.meterEvent(world, null, this, stack);
             if (visiblyChanged || getBlockState().getValue(WardBlock.LIT)) sync();
             else if (worn && !stack.has(BROKEN)) setChanged();
             return;

@@ -60,9 +60,26 @@ final class Wards {
         stack.set(NEXT, next);
     }
 
+    // HUD-only event. No extra field, sound or protection is created.
+    static void meterEvent(ServerLevel level, ServerPlayer owner, Stand stand, ItemStack stack) {
+        if (!(stack.getItem() instanceof Lamp lamp) || creativeLamp(stack)) return;
+        Vec3 origin = owner == null ? stand.origin() : center(owner.position());
+        View view = new View(owner == null ? 0 : owner.getId(), origin, lamp.radius,
+                integrity(stack), lamp.strength, Vec3.ZERO, owner == null ? HumanoidArm.RIGHT : owner.getMainArm(),
+                Cue.METER.ordinal(), Settings.shape == Zone.Shape.CUBE, false, false);
+        if (owner != null) {
+            if (eligible(owner)) PacketDistributor.sendToPlayer(owner, view);
+            return;
+        }
+        double reach = lamp.radius + 2;
+        for (var watcher : level.players()) if (eligible(watcher) && center(watcher.position()).distanceToSqr(origin) <= reach * reach)
+            PacketDistributor.sendToPlayer(watcher, view);
+    }
+
     void recharged(ServerPlayer p, ItemStack stack) {
         var field = active.get(p);
         if (field != null && field.stack == stack) field.send(Cue.REFILL, Vec3.ZERO);
+        else meterEvent(p.level(), p, null, stack);
         sound(p.level(), center(p.position()), Cue.REFILL);
     }
 
@@ -158,11 +175,11 @@ final class Wards {
         // Actual main inventory, off hand, and the optional real server BODY
         // slot. Do not repair inert chest items, item entities or offline saves.
         for (var item : p.getInventory().getNonEquipmentItems())
-            if (item != running) repair(p.level(), item, false);
+            if (item != running && repair(p.level(), item, false) && item == p.getMainHandItem()) meterEvent(p.level(), p, null, item);
         var offhand = p.getOffhandItem();
-        if (offhand != running) repair(p.level(), offhand, false);
+        if (offhand != running && repair(p.level(), offhand, false)) meterEvent(p.level(), p, null, offhand);
         var belt = beltItem(p);
-        if (belt != running) repair(p.level(), belt, false);
+        if (belt != running && repair(p.level(), belt, false)) meterEvent(p.level(), p, null, belt);
     }
 
     static boolean eligible(ServerPlayer p) {

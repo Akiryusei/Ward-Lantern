@@ -55,6 +55,12 @@ public final class WardClient {
         return new RequestRules.Action(policy.session(), ++sequence, value);
     }
     private int brokenUntil;
+    private final HudPulse hudPulse = new HudPulse();
+    private HudPulse.Mode hudMode = HudPulse.Mode.AUTO;
+    private View meterView;
+    void cycleHud() { hudMode = HudPulse.Mode.values()[(hudMode.ordinal()+1)%HudPulse.Mode.values().length]; save(); }
+    Component hudLabel() { return label("hud", label("hud."+hudMode.name())); }
+
 
     void cycle() {
         mode = Mode.values()[(mode.ordinal() + 1) % Mode.values().length];
@@ -93,7 +99,7 @@ public final class WardClient {
         return "# Ward display options are ADAPTIVE, FULL, OUTLINE, DOTS and OFF.\ndome=" + mode
                 + "\ngroundOutline=" + outline
                 + "\n# Use SPRITE or MODEL.\nitem=" + (volume ? "MODEL" : "SPRITE")
-                + "\n# Disable if another first-person renderer supplies hands.\ngrip=" + grip + "\n" + fun.serialize();
+                + "\n# Disable if another first-person renderer supplies hands.\ngrip=" + grip + "\n" + "integrityHud="+hudMode+"\n" + fun.serialize();
     }
 
     private void save() {
@@ -128,31 +134,49 @@ public final class WardClient {
 
     private void carriedMeter(GuiGraphicsExtractor gui) {
         var p = Minecraft.getInstance().player;
-        if (p == null) return;
+        if (p == null || hudMode == HudPulse.Mode.OFF || !p.isAlive()) return;
         var field = shells.get(new Source(p.getId(), Vec3.ZERO));
-        boolean broken = tick < brokenUntil;
-        if (!broken && (field == null || field.closing >= 0)) return;
-        int x = gui.guiWidth() / 2 - 40;
-        int y = gui.guiHeight() - 53;
-        if (!broken && p.isCreative() && (field.belt ? WardLantern.creativeLamp(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.BODY))
-                : WardLantern.creativeLamp(p.getItemInHand(field.arm==p.getMainArm() ? net.minecraft.world.InteractionHand.MAIN_HAND : net.minecraft.world.InteractionHand.OFF_HAND)))) {
-            gui.text(Minecraft.getInstance().font, Component.literal("∞"), x+38,y-4,0xffa4fbfd); return;
+        var v = meterView;
+        float alpha = hudPulse.alpha(tick);
+        boolean always = hudMode == HudPulse.Mode.ALWAYS && field != null && field.closing < 0;
+        if (v != null && v.entity() == 0) {
+            double reach = v.radius()+2;
+            if (center(p.position()).distanceToSqr(v.origin()) > reach*reach) alpha=0;
         }
-        int total = broken ? 12 : field.maximum;
-        int count = broken ? 0 : field.remaining;
-        int color = count * 3 <= total ? 0xffff8c81 : 0xffc2a0ff;
-        gui.fill(x - 2, y - 2, x + 82, y + 6, broken ? 0xff7c252e : 0xe3191424);
-        for (int i = 0; i < total; i++) {
-            int left = x + i * 82 / total;
-            int right = x + (i + 1) * 82 / total - (total > 16 ? 1 : 2);
-            gui.fill(left, y, right, y + 4, i < count ? color : 0xff49394e);
-            if (i < count) gui.fill(left, y, right, y + 1, 0xfff2eaff);
+        if (alpha <= 0 && !always) return;
+        if (alpha > 0 && v == null) return;
+        boolean timed = alpha > 0;
+        if (!timed) alpha=1;
+        int total = timed ? v.strength() : field.maximum;
+        int count = timed ? v.integrity() : field.remaining;
+        if (total < 1 || total > 64) return;
+        count=Math.clamp(count,0,total);
+        boolean broken=count==0;
+        int x=gui.guiWidth()/2-40, y=gui.guiHeight()-80;
+        boolean infinite = false;
+        if (timed && v.entity()==0 && Minecraft.getInstance().level.getBlockEntity(BlockPos.containing(v.origin())) instanceof Stand stand)
+            infinite=stand.creativeOnly();
+        else if (p.isCreative() && (!timed || v.cue()!=Cue.METER.ordinal())) {
+            boolean onBelt=timed ? v.belt() : field.belt;
+            var arm=timed ? v.arm() : field.arm;
+            var held=onBelt ? p.getItemBySlot(EquipmentSlot.BODY)
+                    : arm==p.getMainArm() ? p.getMainHandItem() : p.getOffhandItem();
+            infinite=creativeLamp(held);
         }
-        if (broken) {
-            for (int i = -4; i <= 4; i++) {
-                gui.fill(x + 40 + i, y + 1 + i, x + 42 + i, y + 3 + i, 0xffffae97);
-                gui.fill(x + 40 + i, y + 1 - i, x + 42 + i, y + 3 - i, 0xffffae97);
-            }
+        if (infinite) {
+            gui.text(Minecraft.getInstance().font,Component.literal("∞"),x+38,y-4,HudPulse.tint(0xffa4fbfd,alpha));
+            return;
+        }
+        int color=count*3<=total?0xffff8c81:0xffc2a0ff;
+        gui.fill(x-2,y-2,x+82,y+6,HudPulse.tint(broken?0xff7c252e:0xe3191424,alpha));
+        for(int i=0;i<total;i++){
+            int left=x+i*82/total, right=x+(i+1)*82/total-(total>16?1:2);
+            gui.fill(left,y,right,y+4,HudPulse.tint(i<count?color:0xff49394e,alpha));
+            if(i<count)gui.fill(left,y,right,y+1,HudPulse.tint(0xfff2eaff,alpha));
+        }
+        if (broken) for(int i=-4;i<=4;i++){
+            gui.fill(x+40+i,y+1+i,x+42+i,y+3+i,HudPulse.tint(0xffffae97,alpha));
+            gui.fill(x+40+i,y+1-i,x+42+i,y+3-i,HudPulse.tint(0xffffae97,alpha));
         }
     }
 
@@ -247,18 +271,20 @@ public final class WardClient {
     private void onInitializeClient() {
         var props = Settings.read("client", options());
         fun.load(props);
+        hudMode = HudPulse.Mode.parse(props.getProperty("integrityHud","AUTO").strip());
         try { mode = Mode.valueOf(props.getProperty("dome", "ADAPTIVE").strip()); }
         catch (IllegalArgumentException ignored) { mode = Mode.ADAPTIVE; }
         outline = Boolean.parseBoolean(props.getProperty("groundOutline", "true").strip());
         grip = Boolean.parseBoolean(props.getProperty("grip", "true").strip());
         volume = props.getProperty("item", "SPRITE").strip().equals("MODEL");
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event)->{shells.clear();policy=null;brokenUntil=0;});
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event)->{shells.clear();policy=null;brokenUntil=0;hudPulse.reset();meterView=null;});
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event)->{
             var mc=Minecraft.getInstance();
             if (mc.level == null || mc.player == null || mc.isPaused()) return;
             if (lastLevel != mc.level) {
                 shells.clear();
                 fun.reset();
+                hudPulse.reset();meterView=null;
                 lastLevel = mc.level;
             }
             tick++;
@@ -284,8 +310,18 @@ public final class WardClient {
     private void receive(View v) {
         Source key = new Source(v.entity(), v.entity()==0 ? v.origin() : Vec3.ZERO);
         Shell s = shells.get(key);
+        if(v.cue()<0 || v.cue()>=Cue.values().length) return;
         Cue cue = Cue.values()[v.cue()];
         var player = Minecraft.getInstance().player;
+        if (player!=null) {
+            double reach=v.radius()+2;
+            boolean relevant=v.entity()==player.getId() || v.entity()==0 && center(player.position()).distanceToSqr(v.origin())<=reach*reach;
+            boolean improved=cue==Cue.SYNC && s!=null && s.closing<0 && v.integrity()>s.remaining;
+            if(relevant && (cue==Cue.HIT||cue==Cue.BREAK||cue==Cue.REFILL||cue==Cue.METER||improved)){
+                meterView=v;hudPulse.show(tick);
+            }
+        }
+        if(cue==Cue.METER) return;
         if (player != null && player.getId() == v.entity()) {
             if (cue == Cue.BREAK) brokenUntil = tick + 26;
             if (cue == Cue.OPEN) brokenUntil = 0;

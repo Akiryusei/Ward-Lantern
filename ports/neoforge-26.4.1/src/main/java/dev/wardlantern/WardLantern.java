@@ -232,7 +232,7 @@ public final class WardLantern {
         PacketDistributor.sendToPlayer(p, new Policy(Settings.recharge == Settings.Recharge.AUTO, canEdit(p), Settings.shape == Zone.Shape.CUBE, session.id));
     }
 
-    enum Cue { SYNC, OPEN, HIT, REFILL, CLOSE, EMPTY, BREAK, REMOVE }
+    enum Cue { SYNC, OPEN, HIT, REFILL, CLOSE, EMPTY, BREAK, REMOVE, METER }
     // A stationary source uses entity zero and the block center as its identity.
     record View(int entity, Vec3 origin, int radius, int integrity, int strength, Vec3 normal, HumanoidArm arm, int cue, boolean cube, boolean belt, boolean protectedViewer)
             implements CustomPacketPayload {
@@ -241,7 +241,7 @@ public final class WardLantern {
     }
 
     private void network(RegisterPayloadHandlersEvent e) {
-        var registrar=e.registrar("1");
+        var registrar=e.registrar("2");
         registrar.playToClient(Policy.TYPE, StreamCodec.composite(
                 ByteBufCodecs.BOOL, Policy::auto, ByteBufCodecs.BOOL, Policy::editable, ByteBufCodecs.BOOL, Policy::cube,
                 ByteBufCodecs.LONG, Policy::session, Policy::new));
