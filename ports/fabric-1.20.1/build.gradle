@@ -1,0 +1,33 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.20.2'
+}
+
+group = 'dev.wardlantern'
+version = '1.0.0+1.20.1-fabric'
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+}
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.2+1.20.1'
+    modCompileOnly 'com.terraformersmc:modmenu:7.2.2'
+    implementation 'io.github.llamalad7:mixinextras-fabric:0.5.5'
+    include 'io.github.llamalad7:mixinextras-fabric:0.5.5'
+}
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+tasks.withType(JavaCompile).configureEach { options.release = 17 }
+
+
+sourceSets.create('geometry') {
+    compileClasspath = sourceSets.main.output + sourceSets.main.compileClasspath
+}
+tasks.register('zoneTest', JavaExec) {
+    dependsOn geometryClasses
+    workingDir = layout.buildDirectory.get().asFile
+    classpath = sourceSets.geometry.output + sourceSets.geometry.compileClasspath
+    mainClass = 'dev.wardlantern.ZoneTest'
+}
+check.dependsOn zoneTest
