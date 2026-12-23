@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" A ", "ALA", " A "],
+  "key": {"A": "minecraft:amethyst_shard", "L": "minecraft:lantern"},
+  "result": {"id": "wardlantern:ward_lantern"}
+}

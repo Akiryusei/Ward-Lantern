@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "package": "dev.wardlantern.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ArrowMixin",
+    "CarrierMixin",
+    "DropMixin",
+    "MovementMixin",
+    "NaturalSpawnMixin",
+    "SpawnerMixin",
+    "TrialSpawnMixin",
+    "ExplosionMixin"
+  ],
+  "client": [
+    "InkWorldMixin",
+    "CreativeOpenMixin",
+    "CreativeUpdateMixin",
+    "CreativeListenerMixin",
+    "OptionalLightMixin",
+    "GripMixin",
+    "GripSwapMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

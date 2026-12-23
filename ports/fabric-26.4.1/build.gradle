@@ -1,0 +1,32 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
+}
+
+group = 'dev.wardlantern'
+version = '0.4.9+26.4.1'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+}
+dependencies {
+    compileOnly('com.terraformersmc:modmenu:22.0.0-rc.3') { transitive = false }
+    minecraft 'com.mojang:minecraft:26.4.1'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.170.1+26.4.1'
+}
+
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+tasks.withType(JavaCompile).configureEach { options.release = 25 }
+
+sourceSets.create('geometry') {
+    compileClasspath = sourceSets.main.output + sourceSets.main.compileClasspath
+}
+
+tasks.register('zoneTest', JavaExec) {
+    dependsOn geometryClasses
+    workingDir = layout.buildDirectory.get().asFile
+    classpath = sourceSets.geometry.output + sourceSets.geometry.compileClasspath
+    mainClass = 'dev.wardlantern.ZoneTest'
+}
+check.dependsOn zoneTest

@@ -1,0 +1,1 @@
+No open-source licence has been granted by this deposit. All rights in the project's protectable original material are reserved to the respective rights holders. This does not claim ownership of Minecraft or grant rights in third-party material. Do not redistribute until the owner has selected terms and reviewed the applicable platform rules.
