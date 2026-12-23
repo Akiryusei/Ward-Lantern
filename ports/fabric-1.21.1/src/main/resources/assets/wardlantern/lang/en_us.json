@@ -23,7 +23,7 @@
   "wardlantern.settings.display.tip": "Client only. Choose the look of wards and lanterns. Defaults are Adaptive, ground line on, 2D item and grip on.",
   "wardlantern.settings.fun.tip": "Client only. Add short accents to confirmed hits and breaches. All three default to Off. Ward Display Off hides them.",
   "wardlantern.settings.fun.note": "Local visuals only · No change to damage or fuel",
-  "wardlantern.settings.rules.tip": "Server gameplay. Defaults are Dome and AUTO. Multiplayer rules are locked so everyone uses the same protection.",
+  "wardlantern.settings.rules.tip": "Server gameplay. Defaults are Cube and AUTO. Multiplayer rules are locked so everyone uses the same protection.",
   "wardlantern.settings.mode": "Ward Display · %s",
   "wardlantern.settings.mode.tip": "Client only. Shows the shell, cracks and effects. Off still allows the ground line. Default is Adaptive.",
   "wardlantern.settings.outline": "Ground Outline · %s",
@@ -41,7 +41,7 @@
   "wardlantern.settings.stylizedBreak": "Stylized Break · %s",
   "wardlantern.settings.stylizedBreak.tip": "Client only. Splits a breached ward into bright facets. Manual shutdown stays the same. Default is Off.",
   "wardlantern.settings.shape": "Ward Shape · %s%s",
-  "wardlantern.settings.shape.tip": "Server gameplay. Changes the protected volume for every ward. Default is Dome.",
+  "wardlantern.settings.shape.tip": "Server gameplay. Changes the protected volume for every ward. Default is Cube.",
   "wardlantern.settings.cube": "Cube",
   "wardlantern.settings.dome": "Dome",
   "wardlantern.settings.recharge": "Recharge · %s%s",
@@ -61,5 +61,10 @@
   "wardlantern.settings.mode.OFF": "Off",
   "wardlantern.settings.frames.OFF": "Off",
   "wardlantern.settings.frames.HITS_AND_BREACH": "Hits and Breach",
-  "wardlantern.settings.frames.BREACH_ONLY": "Breach Only"
+  "wardlantern.settings.frames.BREACH_ONLY": "Breach Only",
+  "wardlantern.settings.integrityHud": "Integrity HUD: %s",
+  "wardlantern.settings.integrityHud.AUTO": "Auto",
+  "wardlantern.settings.integrityHud.ALWAYS": "Always",
+  "wardlantern.settings.integrityHud.OFF": "Off",
+  "wardlantern.settings.integrityHud.tip": "Client display. Auto shows integrity briefly after impact, repair or refill. Always shows nearby active ward integrity. Off hides the automatic bar, not targeted inspection."
 }

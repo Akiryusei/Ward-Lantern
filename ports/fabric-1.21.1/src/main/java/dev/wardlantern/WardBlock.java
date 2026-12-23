@@ -91,6 +91,7 @@ final class WardBlock extends LanternBlock implements EntityBlock {
                 shard.consume(1, p);
                 feed(stand.stack);
                 if (stand.field != null) stand.field.send(Cue.REFILL, net.minecraft.world.phys.Vec3.ZERO);
+                else Wards.meter(null,stand,stand.stack,true);
                 Wards.sound(p.serverLevel(), stand.origin(), Cue.REFILL);
                 stand.sync();
             }

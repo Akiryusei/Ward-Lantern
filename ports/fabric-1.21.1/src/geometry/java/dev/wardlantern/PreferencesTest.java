@@ -11,6 +11,17 @@ final class PreferencesTest {
     }
 
     static void run() {
+        check(IntegrityNotice.label("SYNC",-1,12)==null);
+        check(IntegrityNotice.label("SYNC",12,12)==null);
+        check(IntegrityNotice.label("SYNC",4,5).equals("Ward repaired"));
+        check(IntegrityNotice.label("REFILL",12,12).equals("Amethyst refilled"));
+        check(IntegrityNotice.label("HIT",12,10).equals("Ward integrity"));
+        check(IntegrityNotice.label("BREAK",2,0).equals("Ward broken"));
+        check(IntegrityNotice.label("OPEN",12,12)==null);
+        check(IntegrityNotice.opacity(0,52)==255 && IntegrityNotice.opacity(40,52)==255);
+        check(IntegrityNotice.opacity(46,52)==127 && IntegrityNotice.opacity(52,52)==0);
+        check(IntegrityNotice.tint(0xffaabbcc,127)==0x7faabbcc);
+
         var fx=new FunEffects();var old=new Properties();old.setProperty("mangaImpact","true");fx.load(old);
         check(fx.frames()==FunEffects.FrameMode.HITS_AND_BREACH);fx.toggle(FRAMES);
         check(fx.frames()==FunEffects.FrameMode.BREACH_ONLY && !fx.frame(5,true,true,false) && !fx.frame(5,false,true,true) && fx.frame(5,true,true,true) && !fx.frame(6,true,true,true));

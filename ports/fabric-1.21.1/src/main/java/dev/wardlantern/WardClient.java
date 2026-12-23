@@ -47,7 +47,8 @@ public final class WardClient implements ClientModInitializer {
     static RequestRules.Action action(int value) {
         return new RequestRules.Action(policy.session(), ++sequence, value);
     }
-    private int brokenUntil;
+    private record Notice(int remaining, int maximum, int expiry, int radius, String label) {}
+    private final Map<Source, Notice> notices = new HashMap<>();
 
     void cycle() {
         mode = Mode.values()[(mode.ordinal() + 1) % Mode.values().length];
@@ -75,6 +76,10 @@ public final class WardClient implements ClientModInitializer {
     Component displayLabel() { return label("mode", label("mode." + mode.name())); }
 
     enum Mode { ADAPTIVE, FULL, OUTLINE, DOTS, OFF }
+    enum HudMode { AUTO, ALWAYS, OFF }
+    private HudMode integrityHud = HudMode.AUTO;
+    Component integrityLabel() { return label("integrityHud",label("integrityHud."+integrityHud.name())); }
+    void switchIntegrityHud() { integrityHud=HudMode.values()[(integrityHud.ordinal()+1)%HudMode.values().length]; save(); }
     private final Path config = FabricLoader.getInstance().getConfigDir().resolve("wardlantern-client.properties");
     private boolean outline = true;
     private Mode mode = Mode.ADAPTIVE;
@@ -84,7 +89,7 @@ public final class WardClient implements ClientModInitializer {
 
     private String options() {
         return "# Ward display options are ADAPTIVE, FULL, OUTLINE, DOTS and OFF.\ndome=" + mode
-                + "\ngroundOutline=" + outline
+                + "\ngroundOutline=" + outline + "\nintegrityHud=" + integrityHud
                 + "\n# Use SPRITE or MODEL.\nitem=" + (volume ? "MODEL" : "SPRITE")
                 + "\n# Disable if another first-person renderer supplies hands.\ngrip=" + grip + "\n" + fun.serialize();
     }
@@ -120,32 +125,62 @@ public final class WardClient implements ClientModInitializer {
     }
 
     private void carriedMeter(GuiGraphics gui) {
-        var p = Minecraft.getInstance().player;
-        if (p == null) return;
-        var field = shells.get(new Source(p.getId(), Vec3.ZERO));
-        boolean broken = tick < brokenUntil;
-        if (!broken && (field == null || field.closing >= 0)) return;
-        int x = gui.guiWidth() / 2 - 40;
-        int y = gui.guiHeight() - 53;
-        if (!broken && p.isCreative() && (field.belt ? WardLantern.creativeLamp(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.BODY))
-                : WardLantern.creativeLamp(p.getItemInHand(field.arm==p.getMainArm() ? net.minecraft.world.InteractionHand.MAIN_HAND : net.minecraft.world.InteractionHand.OFF_HAND)))) {
-            gui.drawString(Minecraft.getInstance().font, Component.literal("∞"), x+38,y-4,0xffa4fbfd); return;
+        var mc = Minecraft.getInstance();
+        var p = mc.player;
+        if (p == null || integrityHud==HudMode.OFF) return;
+        Source owner = new Source(p.getId(), Vec3.ZERO);
+        Notice chosen = notices.get(owner);
+        if (integrityHud==HudMode.ALWAYS) {
+            var field=shells.get(owner);
+            if(field!=null && field.closing<0)
+                chosen=new Notice(field.remaining,field.maximum,tick+IntegrityNotice.DURATION,field.radius,"Ward integrity");
         }
-        int total = broken ? 12 : field.maximum;
-        int count = broken ? 0 : field.remaining;
+        if (!(p.getMainHandItem().getItem() instanceof Lamp) && !(p.getOffhandItem().getItem() instanceof Lamp)
+            && !(p.getItemBySlot(EquipmentSlot.BODY).getItem() instanceof Lamp)) chosen=null;
+        if (chosen == null || IntegrityNotice.opacity(tick, chosen.expiry()) == 0) {
+            chosen = null;
+            double best = Double.POSITIVE_INFINITY;
+            if (integrityHud==HudMode.ALWAYS) {
+                for (var entry : shells.entrySet()) {
+                    Source source=entry.getKey();
+                    Shell field=entry.getValue();
+                    if(source.entity!=0 || field.closing>=0) continue;
+                    double distance=p.position().distanceToSqr(source.origin);
+                    if(distance<=Math.pow(field.radius+2,2) && distance<best) {
+                        chosen=new Notice(field.remaining,field.maximum,tick+IntegrityNotice.DURATION,field.radius,"Ward integrity");
+                        best=distance;
+                    }
+                }
+            }
+            for (var entry : notices.entrySet()) {
+                Source source = entry.getKey();
+                Notice n = entry.getValue();
+                if (source.entity != 0 || IntegrityNotice.opacity(tick,n.expiry()) == 0) continue;
+                if (!(mc.level.getBlockEntity(BlockPos.containing(source.origin)) instanceof Stand)) continue;
+                double distance = p.position().distanceToSqr(source.origin);
+                if (distance <= Math.pow(n.radius()+2,2) && distance < best) {
+                    chosen=n;
+                    best=distance;
+                }
+            }
+        }
+        if (chosen == null) return;
+        int opacity = IntegrityNotice.opacity(tick,chosen.expiry());
+        if (opacity < 4) return;
+        int x = gui.guiWidth() / 2 - 40;
+        int y = gui.guiHeight() - 80;
+        int total = chosen.maximum();
+        int count = Math.max(0, Math.min(total, chosen.remaining()));
+        String label = chosen.label();
+        if (label.equals("Ward repaired")) label = "Ward integrity recovered";
+        gui.drawString(mc.font, Component.literal(label), gui.guiWidth()/2-mc.font.width(label)/2,y-11,IntegrityNotice.tint(0xffffffff,opacity));
         int color = count * 3 <= total ? 0xffff8c81 : 0xffc2a0ff;
-        gui.fill(x - 2, y - 2, x + 82, y + 6, broken ? 0xff7c252e : 0xe3191424);
+        gui.fill(x - 2, y - 2, x + 82, y + 6, IntegrityNotice.tint(count==0 ? 0xff7c252e : 0xe3191424,opacity));
         for (int i = 0; i < total; i++) {
             int left = x + i * 82 / total;
             int right = x + (i + 1) * 82 / total - (total > 16 ? 1 : 2);
-            gui.fill(left, y, right, y + 4, i < count ? color : 0xff49394e);
-            if (i < count) gui.fill(left, y, right, y + 1, 0xfff2eaff);
-        }
-        if (broken) {
-            for (int i = -4; i <= 4; i++) {
-                gui.fill(x + 40 + i, y + 1 + i, x + 42 + i, y + 3 + i, 0xffffae97);
-                gui.fill(x + 40 + i, y + 1 - i, x + 42 + i, y + 3 - i, 0xffffae97);
-            }
+            gui.fill(left, y, right, y + 4, IntegrityNotice.tint(i < count ? color : 0xff49394e,opacity));
+            if (i < count) gui.fill(left, y, right, y + 1, IntegrityNotice.tint(0xfff2eaff,opacity));
         }
     }
 
@@ -220,6 +255,8 @@ public final class WardClient implements ClientModInitializer {
         });
         var props = Settings.read("client", options());
         fun.load(props);
+        try { integrityHud=HudMode.valueOf(props.getProperty("integrityHud","AUTO").strip()); }
+        catch(IllegalArgumentException ignored) { integrityHud=HudMode.AUTO; }
         try { mode = Mode.valueOf(props.getProperty("dome", "ADAPTIVE").strip()); }
         catch (IllegalArgumentException ignored) { mode = Mode.ADAPTIVE; }
         outline = Boolean.parseBoolean(props.getProperty("groundOutline", "true").strip());
@@ -235,15 +272,17 @@ public final class WardClient implements ClientModInitializer {
         var display = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.wardlantern.display",
                 InputConstants.KEY_H, "key.categories.gameplay"));
         ClientPlayNetworking.registerGlobalReceiver(View.TYPE, (v, ctx) -> receive(v));
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> { shells.clear(); policy = null; brokenUntil = 0; });
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> { shells.clear(); policy = null; notices.clear(); });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (mc.level == null || mc.player == null || mc.isPaused()) return;
             if (lastLevel != mc.level) {
                 shells.clear();
+                notices.clear();
                 fun.reset();
                 lastLevel = mc.level;
             }
             tick++;
+            notices.values().removeIf(n -> IntegrityNotice.opacity(tick,n.expiry()) == 0);
             shells.values().removeIf(s -> tick - s.seen > 16 || s.closing >= 0 && tick - s.closing >= CLOSE);
             shells.values().forEach(s -> s.waves.removeIf(w -> tick - w.start >= 13));
             while (configure.consumeClick()) if (mc.screen == null) mc.setScreen(new WardScreen(null));
@@ -266,12 +305,19 @@ public final class WardClient implements ClientModInitializer {
     private void receive(View v) {
         Source key = new Source(v.entity(), v.entity()==0 ? v.origin() : Vec3.ZERO);
         Shell s = shells.get(key);
+        if (v.cue()<0 || v.cue()>=Cue.values().length) return;
         Cue cue = Cue.values()[v.cue()];
         var player = Minecraft.getInstance().player;
-        if (player != null && player.getId() == v.entity()) {
-            if (cue == Cue.BREAK) brokenUntil = tick + 26;
-            if (cue == Cue.OPEN) brokenUntil = 0;
+        if (player != null && (key.entity == player.getId() || key.entity == 0)) {
+            String label = cue==Cue.METER ? (v.normal().x>0 ? "Amethyst refilled" : "Ward repaired")
+                    : IntegrityNotice.label(cue.name(),s==null ? -1 : s.remaining,v.integrity());
+            if (label != null) {
+                notices.put(key,new Notice(v.integrity(),v.strength(),tick+IntegrityNotice.DURATION,v.radius(),label));
+            } else if (cue == Cue.REMOVE || cue == Cue.CLOSE || cue == Cue.EMPTY || cue == Cue.OPEN) {
+                notices.remove(key);
+            }
         }
+        if (cue == Cue.METER) return;
         if (cue == Cue.REMOVE) {
             shells.remove(key);
             return;
