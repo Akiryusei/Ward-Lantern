@@ -6,7 +6,9 @@ A lantern that does more than light the way. Ward Lantern adds amethyst-powered 
 
 **Minecraft Java · 1.0.0 · Fabric / Forge / NeoForge · [MIT](LICENSE)**
 
-> This is a private review of the planned 1.0.0 release. The repository and download artifacts have not been made public. NeoForge 26.4.1 uses a beta loader.
+**[Download Ward Lantern 1.0.0](https://github.com/Akiryusei/Ward-Lantern/releases/tag/v1.0.0)**
+
+> NeoForge 26.4.1 uses a beta loader. Choose the exact game and loader matching your instance.
 
 ![A player holding a Netherite Ward Lantern protects a snowy coastal camp at sunset while a zombie and husk approach the violet field.](docs/media/ward-in-action.png)
 
@@ -86,7 +88,7 @@ The keyboard bindings are configurable in Minecraft's Controls menu. Opening inv
 
 ![A real six-second sequence of a hostile encounter against the carried ward, with the shield's contact feedback and integrity meter.](docs/media/barrier-in-action.gif)
 
-*Captured in Minecraft Java 26.4.1 on the reviewed Fabric build. See [media provenance](docs/media/PROVENANCE.md).*
+*Gameplay captured in Minecraft Java 26.4.1.*
 
 The shield can intercept many vanilla hostile attacks originating outside it: pursuing mobs, hostile arrows, several other projectiles, Warden sonic booms, certain harmful splash/cloud effects and external explosions. Attacks consume integrity; stronger enemies and effects can break the field quickly. Carried and placed wards use the same boundary rules.
 
@@ -111,18 +113,18 @@ Placed active lanterns provide light. For light cast by a held lantern, a compat
 
 Install **one** Ward Lantern JAR matching both Minecraft and the loader. On multiplayer, use the same reviewed artifact on client and server. Install Fabric API only if using Fabric. A Forge JAR marked `-unobfuscated` is a development artifact, not for players.
 
-The following exact combinations were used for the 1.0.0 review:
+Download the release for your Minecraft and loader combination:
 
-| Minecraft Java | Loader | Fabric API | Java |
-|:--|:--|:--|--:|
-| 1.20.1 | Fabric 0.16.14 | 0.92.2+1.20.1 | 17 |
-| 1.20.1 | Forge 47.4.32 | — | 17 |
-| 1.21.1 | Fabric 0.16.14 | 0.116.12+1.21.1 | 21 |
-| 1.21.1 | NeoForge 21.1.268 | — | 21 |
-| 26.4.1 | Fabric 0.20.1 | 0.170.1+26.4.1 | 25 |
-| 26.4.1 | NeoForge 26.4.1.4-beta | — | 25 |
+| Minecraft Java | Loader | Fabric API | Java | Download |
+|:--|:--|:--|--:|:--|
+| 1.20.1 | Fabric 0.16.14 | 0.92.2+1.20.1 | 17 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0+fabric.1.20.1.jar) |
+| 1.20.1 | Forge 47.4.32 | — | 17 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0+forge.1.20.1.jar) |
+| 1.21.1 | Fabric 0.16.14 | 0.116.12+1.21.1 | 21 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0+fabric.1.21.1.jar) |
+| 1.21.1 | NeoForge 21.1.268 | — | 21 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0+neoforge.1.21.1.jar) |
+| 26.4.1 | Fabric 0.20.1 | 0.170.1+26.4.1 | 25 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0+fabric.26.4.1.jar) |
+| 26.4.1 | NeoForge 26.4.1.4-beta | — | 25 | [JAR](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/ward-lantern-1.0.0+neoforge.26.4.1.jar) |
 
-The [support matrix](SUPPORT-MATRIX.md) lists the exact review scope and [MIT distribution fingerprints](qa/licensed-1.0.0.json) (the same reviewed bytecode and gameplay resources). Other Minecraft releases and loaders are not implied. [Packaging verification](qa/LICENSE-PACKAGING-1.0.0.md) explains the new hashes without claiming a new gameplay test. Mod Menu integration is optional on Fabric. Held dynamic light depends on version-specific integrations; most cross-mod combinations are not part of this acceptance.
+See [all release files](https://github.com/Akiryusei/Ward-Lantern/releases/tag/v1.0.0), [SHA-256 checksums](https://github.com/Akiryusei/Ward-Lantern/releases/download/v1.0.0/SHA256SUMS.txt) and the [support matrix](SUPPORT-MATRIX.md). Other Minecraft releases and loaders are not implied. Mod Menu integration is optional on Fabric. Held dynamic light depends on version-specific integrations; most cross-mod combinations are not part of this acceptance.
 
 Back up your world before changing mod versions. Never downgrade a world to an earlier Minecraft version to try a Ward Lantern port.
 
@@ -147,9 +149,7 @@ These repair values are expressed in active-mode credits (20 per second active, 
 
 **Can I use a belt, custom first-person renderer, coloured lights or a shader pack?** Some integrations were tested during development, but not every loader and release. The real Traveler’s Lantern equipment slot integration is specific to Fabric 26.4.1 (Traveler’s Lantern 0.4.34); it is not a general Curios or cosmetic belt integration. Disable the optional grip if a third-party hand renderer conflicts, and compare the default renderer when reporting a visual issue.
 
-**The Forge 1.20.1 installer reports invalid slim/extra checksums. Is the mod broken?** This can happen before the mod loads because of a difference in the installer-generated compression output. Do not ignore installer checksum failures or change the game's required Java 17 runtime. The [local startup diagnosis](qa/FORGE-1.20.1-STARTUP.md) explains the verified repair.
-
-**May I reuse or redistribute the code?** The original project material that Akiryusei has the rights to license is available under MIT. Keep the copyright and permission notice. Minecraft material and third-party dependencies retain their own terms; see the [rights notice](LICENSE-NOTICE.md) and [provenance](PROVENANCE.md). The repository itself remains private.
+**May I reuse or redistribute the code?** The original project material that Akiryusei has the rights to license is available under MIT. Keep the copyright and permission notice. Minecraft material and third-party dependencies retain their own terms; see the [rights notice](LICENSE-NOTICE.md) and [provenance](PROVENANCE.md).
 
 ## Development
 
@@ -157,7 +157,7 @@ Each supported loader/version has its own native project under [ports/](ports/).
 
 For a reproducible bug report, include Minecraft version, loader and version, Ward JAR fingerprint, relevant mods and renderer settings, what you expected, and a short screenshot/clip or relevant sanitized error log. Don't include access tokens, account credentials or private world data.
 
-Read the [release review](qa/REVIEW-1.0.0.md), [Forge world-space correction](qa/FORGE-1.20.1-RC2.md) and [changelog](CHANGELOG.md). Tests establish the stated scope; they do not guarantee every possible mod combination, shader, server or hardware setup.
+See the [changelog](CHANGELOG.md) for what is included in this release. Tests establish the stated scope; they do not guarantee every possible mod combination, shader, server or hardware setup.
 
 ---
 

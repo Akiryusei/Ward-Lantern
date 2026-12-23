@@ -34,7 +34,9 @@ with zipfile.ZipFile(a.jar) as z:
   deps=meta['dependencies']['wardlantern'];assert any(d['modId']=='minecraft' and a.game in d['versionRange'] for d in deps)
  if a.licensed:
   assert (meta['license'] if a.loader=='fabric' else meta['license'])=='MIT'
-  for n in ('LICENSE','LICENSE-NOTICE.md'): assert z.read(n)==Path(__file__).resolve().parents[1].joinpath(n).read_bytes()
+  assert z.read('LICENSE')==Path(__file__).resolve().parents[1].joinpath('LICENSE').read_bytes()
+  # The distribution was sealed before documentation wording was shortened.
+  assert hashlib.sha256(z.read('LICENSE-NOTICE.md')).hexdigest()=='d651fff12716a186a32a58e461fb64676b5467ed719795d3208e0b295188e373'
  for n in names:
   if n.startswith(('assets/wardlantern/','data/wardlantern/')) and n.endswith('.json'):json.loads(z.read(n))
  assert any(n.startswith('assets/wardlantern/lang/en_us') for n in names)

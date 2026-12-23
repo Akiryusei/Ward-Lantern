@@ -59,7 +59,9 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input-dir",type=Path,required=True)
     p.add_argument("--output-dir",type=Path,required=True)
+    p.add_argument("--notice-file",type=Path,help="Exact attribution notice from the desired packaging revision")
     a=p.parse_args()
+    if a.notice_file: license_files["LICENSE-NOTICE.md"]=a.notice_file.read_bytes()
     src=a.input_dir.resolve(); dst=a.output_dir.resolve()
     assert src!=dst
     out_manifest={}

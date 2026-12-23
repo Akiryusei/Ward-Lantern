@@ -1,6 +1,11 @@
-# Provenance
-The project owner provided the design, repeated gameplay feedback and acceptance decisions. Programming, automated tests, tooling and portions of the visual treatment were produced with AI assistance; no claim of an independently hand-coded implementation is made.
- 
-Ward Lantern uses the installed game's Soul Lantern and other materials/sounds through Minecraft resource identifiers. Ward-specific PNG overlays/icon and crystalline fittings are project-created (see original pattern generator). Models and overlays deliberately match the proportions and UV layout of Minecraft’s Soul Lantern. Overlay pixels are original; the vanilla textures themselves are loaded from the installed game through resource identifiers. Ink shaders are original implementations; anime and other mods were visual inspiration, not copied source art. No upstream JAR, mod pack, sound file, Minecraft client, proprietary character skin or external visual reference is stored here. The documentation includes selected original captures of gameplay in disposable Minecraft worlds; they depict Minecraft’s own UI, textures and models alongside Ward Lantern. The mod is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
- 
-Upstream dependencies are resolved by Gradle: Minecraft by Mojang/Microsoft; Fabric Loader/Fabric API, Forge/ForgeGradle, NeoForge/ModDevGradle, Mixin/MixinExtras, optional Mod Menu and related integrations remain governed by their own terms/licences. Minecraft mappings licences apply to mappings obtained by the build tool. Dependencies are not relicensed here. The owner selected MIT for original project material within their rights (see LICENSE and LICENSE-NOTICE.md). This does not relicense upstream components, vanilla-derived material or marks. A loader or dependency being open source does not by itself permit a public upload of this project. External platform submissions require their own policy review and truthful AI disclosures. The private evidence review does not itself settle redistribution rights for a future public package.
+# Credits and third-party material
+
+**Ward Lantern — Akiryusei**, project design, iterative gameplay testing, development and acceptance. AI-assisted programming, tooling and portions of the visual treatment were used; no claim is made that the software was written entirely by hand.
+
+Ward-specific artwork and model geometry are fitted to Minecraft's Soul Lantern; vanilla textures and sounds are referenced through the installed game's resource identifiers. Minecraft assets, gameplay media and trademarks remain subject to their own rights and terms.
+
+- Fabric Loader / Fabric API, Forge / ForgeGradle, NeoForge / ModDevGradle, Mixin / MixinExtras and optional Mod Menu retain their respective licences.
+- Fabric 1.20.1 bundles MixinExtras 0.5.5 under MIT (Copyright (c) 2022-present LlamaLad7); the nested JAR and its licence are preserved.
+- Minecraft and its mappings are governed by Mojang/Microsoft's applicable terms.
+
+See [LICENSE](LICENSE) and [the licence scope and notices](LICENSE-NOTICE.md). Ward Lantern is not affiliated with Mojang or Microsoft.

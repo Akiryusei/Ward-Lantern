@@ -1,6 +1,6 @@
 > Historical initial freeze: this report predates Forge RC2 and the owner's final human playtest. For the accepted set refer to [the reviewed fingerprints](reviewed-1.0.0.json) and the [support matrix](../SUPPORT-MATRIX.md).
 
-# Ward Lantern 1.0.0 · private visual review
+# Ward Lantern 1.0.0 · visual review
 
 23 December 2026 · [Exact production builds](official-1.0.0.json) · [Support matrix](../SUPPORT-MATRIX.md)
 
@@ -27,6 +27,6 @@ The six exact JARs were each built twice with matching hashes. The client runs u
 
 Left-hand and idle crops also cleared. These are colour counts in fixed screenshots, not whole-scene scores. At 20 Hz the lit pane stayed stable over 60 samples on each 1.20.1 port and 120 samples on each 1.21.1 and 26.4.1 port. On Forge 1.20.1 and all four newer ports, reopening Creative inventory preserved the original activation time as charge decreased. Dropping the lamp left an empty inventory.
 
-All six clients showed the held model in both hands and both camera perspectives, the flat sprite and the floor and suspended lamps. The earlier private patch and the accepted Fabric reference had 71 identical visual resources on Fabric 26.4.1. Changes to those visuals are confined to the frame, its blockstate references and pane geometry. Texture images, 2D resources, display transforms, server gameplay classes and preference storage were checked against the previous private patch on every port.
+All six clients showed the held model in both hands and both camera perspectives, the flat sprite and the floor and suspended lamps. The earlier development patch and the accepted Fabric reference had 71 identical visual resources on Fabric 26.4.1. Changes to those visuals are confined to the frame, its blockstate references and pane geometry. Texture images, 2D resources, display transforms, server gameplay classes and preference storage were checked against the previous private patch on every port.
 
 Each matching dedicated server started separately on loopback, created an inactive ward block and retained explicit Manual recharge, Dome shape and 222/40 regeneration settings. This is a startup and block check. The client runs used integrated servers. Full multiplayer acceptance, physical GPU and shader checks, optional integrations, long gameplay sessions and save migration remain open. See [acceptance plan](PORT-GATES.md). At night older renderers can show dimmer held glass. Terrain lighting from a held item still depends on optional lighting support.

@@ -9,4 +9,4 @@ This grant does not license:
 - Third-party libraries, dependencies, mappings, or any other material subject to its own terms. Fabric 1.20.1 includes MixinExtras 0.5.5 (Copyright (c) 2022-present LlamaLad7, MIT), with its own `LICENSE_MixinExtras` inside the unchanged nested JAR. All other upstream components remain subject to their own terms.
 - Rights the project author does not own or control, including any strictly derivative portions of assets subject to third-party rights.
 
-Refer to [PROVENANCE.md](PROVENANCE.md) for the development and asset record. MIT is a software licence, not permission to change the repository's visibility, use third-party marks, or ignore Minecraft and mod-hosting platform terms. The repository and build artifacts remain private at the time of this notice.
+Refer to [PROVENANCE.md](PROVENANCE.md) for the development and asset record. MIT is a software licence, not permission to use third-party marks or ignore Minecraft and mod-hosting platform terms.
