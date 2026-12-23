@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+[[mods]]
+modId="wardlantern"
+version="1.0.0-beta.1+mc1.21.1-neoforge"
+displayName="Ward Lantern"
+description="Carry or place a Soul Lantern ward powered by amethyst."
+logoFile="assets/wardlantern/icon.png"
+[[dependencies.wardlantern]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.wardlantern]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+[[mixins]]
+config="wardlantern.neoforge.mixins.json"

@@ -1,0 +1,30 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+group = 'dev.wardlantern'
+version = '1.0.0-beta.1+mc1.21.1-neoforge'
+base { archivesName = 'ward-lantern' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+repositories { mavenCentral() }
+neoForge {
+    version = '21.1.268'
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+    }
+    mods { wardlantern { sourceSet sourceSets.main } }
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+tasks.withType(Jar).configureEach { preserveFileTimestamps = false; reproducibleFileOrder = true }
+sourceSets.create('geometry') {
+    compileClasspath = sourceSets.main.output + sourceSets.main.compileClasspath
+}
+tasks.register('zoneTest', JavaExec) {
+    dependsOn geometryClasses
+    classpath = sourceSets.geometry.output + sourceSets.geometry.compileClasspath
+    mainClass = 'dev.wardlantern.ZoneTest'
+}
+check.dependsOn zoneTest
+sourceSets.main.java.exclude('**/NeoClient.java','**/MenuIntegration.java','**/CreativeOpenMixin.java','**/CreativeUpdateMixin.java','**/CreativeListenerMixin.java','**/OptionalLightMixin.java')
+sourceSets.main.java.exclude('**/ExplosionMixin.java')

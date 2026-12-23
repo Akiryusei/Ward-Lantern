@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {"shard": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "minecraft:amethyst_shard"}]}}},
+  "requirements": [["shard"]],
+  "rewards": {"recipes": ["wardlantern:ward_lantern"]}
+}

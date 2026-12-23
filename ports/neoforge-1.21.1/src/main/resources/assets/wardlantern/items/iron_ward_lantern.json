@@ -1,0 +1,49 @@
+{
+  "hand_animation_on_swap": false,
+  "model": {
+    "type": "minecraft:condition",
+    "property": "wardlantern:volume",
+    "on_true": {
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:model",
+          "model": "wardlantern:item/frame"
+        },
+        {
+          "type": "minecraft:condition",
+          "property": "wardlantern:lit",
+          "on_true": {
+            "type": "minecraft:model",
+            "model": "wardlantern:item/iron_ward_lantern"
+          },
+          "on_false": {
+            "type": "minecraft:model",
+            "model": "wardlantern:item/iron_ward_lantern_idle"
+          }
+        }
+      ]
+    },
+    "on_false": {
+      "type": "minecraft:condition",
+      "property": "wardlantern:lit",
+      "on_true": {
+        "type": "minecraft:composite",
+        "models": [
+          {
+            "type": "minecraft:model",
+            "model": "wardlantern:item/iron_ward_lantern_lit"
+          },
+          {
+            "type": "minecraft:model",
+            "model": "wardlantern:item/iron_ward_lantern_lit_pane"
+          }
+        ]
+      },
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "wardlantern:item/iron_ward_lantern_dim"
+      }
+    }
+  }
+}

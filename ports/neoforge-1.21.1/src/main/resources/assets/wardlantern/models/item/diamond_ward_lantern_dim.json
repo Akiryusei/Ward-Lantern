@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/soul_lantern",
+    "layer1": "wardlantern:item/diamond_ward_lantern_dim"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.wardlantern.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MovementMixin",
+    "CarrierMixin",
+    "DropMixin",
+    "ArrowMixin",
+    "HostileProjectileMixin",
+    "HurtingProjectileMixin",
+    "SonicBoomMixin",
+    "SplashPotionMixin",
+    "CloudEffectMixin",
+    "NaturalSpawnMixin",
+    "TrialSpawnMixin"
+  ],
+  "client": [
+    "InkWorldMixin",
+    "ItemPropertiesAccessor",
+    "GripMixin",
+    "GripSwapMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
