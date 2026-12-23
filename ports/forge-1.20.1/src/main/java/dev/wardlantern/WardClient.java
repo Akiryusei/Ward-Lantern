@@ -380,7 +380,12 @@ public final class WardClient  {
         return hand.subtract(pos);
     }
     private void submit(RenderLevelStageEvent event){
-        if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_LEVEL)return;
+        // Forge 47.4.32 GameRenderer's AFTER_LEVEL event supplies the projection
+        // PoseStack, not the camera-rotated view PoseStack passed to LevelRenderer.
+        // AFTER_PARTICLES receives the same camera/view stack as vanilla entities;
+        // it also runs before Fabulous transparency composition. Apply the camera
+        // translation once and use this exact view for projected impact points.
+        if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_PARTICLES)return;
         var mc=Minecraft.getInstance();var world=mc.level;
         if(world==null)return;
         InkImpact.capture(event.getCamera(),event.getPoseStack().last().pose(),event.getProjectionMatrix());

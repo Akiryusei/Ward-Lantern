@@ -1,0 +1,10 @@
+{
+  "forge-1.20.1": {
+    "jar": "ward-lantern-1.0.0+forge.1.20.1.jar",
+    "sha256": "ab47cf812ae1a193769f83f36b88f5a58d998537cee3d75a7b94c4aa06e77761",
+    "replaces_sha256": "2252c5f410db3f78ffc9040eeeb9364871ff4cdfc6490b9c5e2b7a24f4c74836",
+    "candidate": "1.0.0-rc2",
+    "source_base": "2dcd1b9",
+    "other_targets": "unchanged"
+  }
+}
