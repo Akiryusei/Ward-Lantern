@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "wardlantern",
+  "version": "1.0.0+1.21.1-fabric",
+  "name": "Ward Lantern",
+  "icon": "assets/wardlantern/icon.png",
+  "description": "Carry or place a Soul Lantern ward powered by amethyst.",
+  "environment": "*",
+  "mixins": [
+    "wardlantern.mixins.json",
+    "wardlantern.threats.mixins.json"
+  ],
+  "entrypoints": {
+    "main": [
+      "dev.wardlantern.WardLantern"
+    ],
+    "client": [
+      "dev.wardlantern.WardClient"
+    ],
+    "modmenu": [
+      "dev.wardlantern.MenuIntegration"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": ">=0.116.12"
+  }
+}

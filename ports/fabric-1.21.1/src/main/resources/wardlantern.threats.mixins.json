@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.wardlantern.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "HostileProjectileMixin",
+    "HurtingProjectileMixin",
+    "SonicBoomMixin",
+    "SplashPotionMixin",
+    "CloudEffectMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

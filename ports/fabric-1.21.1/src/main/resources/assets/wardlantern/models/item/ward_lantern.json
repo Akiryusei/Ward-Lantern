@@ -1,0 +1,24 @@
+{
+  "parent": "wardlantern:item/ward_lantern_dim",
+  "overrides": [
+    {
+      "predicate": {
+        "wardlantern:lit": 1
+      },
+      "model": "wardlantern:item/ward_lantern_lit"
+    },
+    {
+      "predicate": {
+        "wardlantern:volume": 1
+      },
+      "model": "wardlantern:item/ward_lantern_idle"
+    },
+    {
+      "predicate": {
+        "wardlantern:volume": 1,
+        "wardlantern:lit": 1
+      },
+      "model": "wardlantern:item/ward_lantern_volume_lit"
+    }
+  ]
+}

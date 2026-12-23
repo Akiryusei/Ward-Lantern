@@ -1,0 +1,56 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "hanging": "false"
+      },
+      "apply": {
+        "model": "minecraft:block/soul_lantern"
+      }
+    },
+    {
+      "when": {
+        "hanging": "false",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "wardlantern:block/creative_ward_lantern"
+      }
+    },
+    {
+      "when": {
+        "hanging": "false",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "wardlantern:block/creative_ward_lantern_idle"
+      }
+    },
+    {
+      "when": {
+        "hanging": "true"
+      },
+      "apply": {
+        "model": "minecraft:block/soul_lantern_hanging"
+      }
+    },
+    {
+      "when": {
+        "hanging": "true",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "wardlantern:block/creative_ward_lantern_hanging"
+      }
+    },
+    {
+      "when": {
+        "hanging": "true",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "wardlantern:block/creative_ward_lantern_hanging_idle"
+      }
+    }
+  ]
+}
