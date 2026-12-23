@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/soul_lantern",
+    "layer1": "wardlantern:item/ward_lantern_dim"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "wardlantern:lit": 1.0
+      },
+      "model": "wardlantern:item/ward_lantern_lit"
+    },
+    {
+      "predicate": {
+        "wardlantern:volume": 1.0
+      },
+      "model": "wardlantern:item/ward_lantern_3d_dim"
+    },
+    {
+      "predicate": {
+        "wardlantern:volume": 1.0,
+        "wardlantern:lit": 1.0
+      },
+      "model": "wardlantern:item/ward_lantern_3d_lit"
+    }
+  ]
+}

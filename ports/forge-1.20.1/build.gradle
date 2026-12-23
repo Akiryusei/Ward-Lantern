@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0,8)'
+    id 'net.minecraftforge.renamer' version '1.1.8+'
+}
+version = '1.0.0+forge-1.20.1'
+group = 'dev.wardlantern'
+base.archivesName = 'ward-lantern'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        configureEach { workingDir.convention layout.projectDirectory.dir('run') }
+        register('client')
+        register('server') { args '--nogui' }
+    }
+}
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:1.20.1-47.4.32")
+}
+dependencies { annotationProcessor 'org.spongepowered:mixin:0.8.7:processor' }
+tasks.named('jar', Jar) {
+    manifest { attributes 'MixinConfigs':'wardlantern.mixins.json' }
+    archiveClassifier = 'unobfuscated'
+}
+renamer.mappings.from minecraft.dependency.toSrgFile
+renamer.enableMixinRefmaps {
+    config 'wardlantern.mixins.json'
+    refMap = 'wardlantern.refmap.json'
+}
+renamer.classes(tasks.named('jar', Jar)) {
+    archiveClassifier = ''
+    mappings renamer.mixin.generatedMappings
+}
