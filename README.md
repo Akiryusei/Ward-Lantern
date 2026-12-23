@@ -18,7 +18,13 @@ A lantern that does more than light the way. Ward Lantern adds amethyst-powered 
 - **Adjustable visuals:** Cube or Dome shape, five field display modes, an independent ground outline, 2D and 3D held models, and optional stylized impact effects.
 - **Designed around server rules:** clients can customize presentation, while the server owns field shape, recharge policy and protection. A separate Creative-only lantern offers infinite fuel and integrity where authorised.
 
-![A placed Ward Lantern creates a dome around a snowy coastal campsite at sunset.](docs/media/placed-ward.png)
+### Default shape: Cube
+
+![A placed Ward Lantern makes a cube-shaped defensive field around a snowy coastal campsite.](docs/media/placed-ward-cube.png)
+
+### Alternative shape: Dome
+
+![A placed Ward Lantern creates a dome around the same campsite.](docs/media/placed-ward.png)
 
 ## Getting started
 
@@ -26,11 +32,7 @@ A lantern that does more than light the way. Ward Lantern adds amethyst-powered 
 
 Place one normal lantern in the centre of a crafting grid and four amethyst shards around it:
 
-| | | |
-|:---:|:---:|:---:|
-| | Amethyst | |
-| Amethyst | Lantern | Amethyst |
-| | Amethyst | |
+![Minecraft crafting grid: a vanilla Lantern in the middle slot, surrounded by four Amethyst Shards directly above, below, left and right, produces one Ward Lantern.](docs/media/craft-base.png)
 
 Hold the lantern and press **G**. Keep it equipped to maintain the field, or place it and use the normal interaction to toggle it.
 
@@ -48,6 +50,22 @@ Each amethyst shard restores up to 40 of the lantern's 120 fuel capacity. You ca
 | Netherite | Netherite ingot | 5 blocks | 36 | 14 min |
 
 *At 20 ticks per second without refills or interruptions from a breach. Upgrade in the crafting grid with the previous lantern. Remaining fuel is preserved. These numbers describe the default Survival tiers; they do not mean a higher tier can survive all attacks.
+
+#### Upgrade recipes
+
+The upgrades are shapeless. Put your current lantern and the material anywhere in the crafting grid.
+
+**Gold Ward Lantern** · Ward Lantern + 1 Gold Ingot
+
+![Minecraft crafting grid showing a Ward Lantern and Gold Ingot producing a Gold Ward Lantern.](docs/media/craft-gold.png)
+
+**Diamond Ward Lantern** · Gold Ward Lantern + 1 Diamond
+
+![Minecraft crafting grid showing a Gold Ward Lantern and Diamond producing a Diamond Ward Lantern.](docs/media/craft-diamond.png)
+
+**Netherite Ward Lantern** · Diamond Ward Lantern + 1 Netherite Ingot
+
+![Minecraft crafting grid showing a Diamond Ward Lantern and Netherite Ingot producing a Netherite Ward Lantern.](docs/media/craft-netherite.png)
 
 A separate Creative Ward Lantern is available through the Creative inventory, not as a Survival upgrade. It has a radius of 5 blocks; infinite protection is subject to server-side Creative permission.
 
