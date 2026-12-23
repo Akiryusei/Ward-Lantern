@@ -1,3 +1,12 @@
+# 1.0.0 · human-reviewed private candidate
+
+- Six native Minecraft/loader targets, with the original 1.0.0 review builds archived.
+- Corrected lantern frame and glass alignment, Creative inventory sync (legacy targets) and held/placed model rendering.
+- Forge 1.20.1 RC2 fixes the world-space view transform, keeping held and placed wards anchored when the camera rotates.
+- Owner playtest: no notable remaining issue reported after that correction.
+
+See the [reviewed six hashes](qa/reviewed-1.0.0.json), [review scope](SUPPORT-MATRIX.md), and [Forge RC2](qa/FORGE-1.20.1-RC2.md). The following private patch entries are historical development notes, not publicly released versions.
+
 # 1.0.0 · first public version reserved, private review pending
 
 Restores the complete held lantern on older renderers and removes the narrow cyan seam on 26.4.1. Metal UVs stay on metal, the four panes meet the rim, and the links have open centres. The 1.21.1 ports resolve the active hand across slot updates. Forge 1.20.1 and NeoForge 1.21.1 now guard against passive Creative inventory echoes. The 2D resources, poses, fuel, repair, shape preferences and protection rules are retained. See [supported builds](SUPPORT-MATRIX.md).

@@ -1,3 +1,5 @@
+> Historical initial freeze: this report predates Forge RC2 and the owner's final human playtest. For the accepted set refer to [the reviewed fingerprints](reviewed-1.0.0.json) and the [support matrix](../SUPPORT-MATRIX.md).
+
 # Ward Lantern 1.0.0 · private visual review
 
 23 December 2026 · [Exact production builds](official-1.0.0.json) · [Support matrix](../SUPPORT-MATRIX.md)

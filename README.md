@@ -1,12 +1,136 @@
 # Ward Lantern
-A defensive survival lantern for Minecraft Java. Hold it in either hand or place it to keep hostile mobs, incoming arrows and external blasts away. Charge it with amethyst and watch its integrity under pressure.
- 
-This is a **private source repository**, not a storefront release. One native project per Minecraft version and loader lives under `ports/`. They use the actual respective mod loaders. Do not mix their JARs, and keep a backup before trying a new version.
- 
-**1.0.0 is reserved for the first public release.** See the [support matrix](SUPPORT-MATRIX.md), [visual review](qa/REVIEW-1.0.0.md) and [exact JAR hashes](qa/official-1.0.0.json). The earlier [private 1.0.1 playtest](qa/PATCH-1.0.1.md) is archived.
 
-## Building
-Install the JDK for your target alongside any JDK required by Gradle. Use the Gradle release specified in BUILDING.md. Inside the matching port folder run `gradle build`; the build tools fetch upstream dependencies from those projects' repositories. No Maven caches, Mojang game libraries, packaged distributions, personal profiles or credentials are vendored here.
- 
-## Review
-Read PROVENANCE.md and the compatibility matrix before considering a public release. Public visibility, any licensing grant, and upload to mod platforms are separate decisions.
+**Carry your own safe zone.**
+
+A lantern that does more than light the way. Ward Lantern adds amethyst-powered defensive fields to Minecraft Java Edition. Bring one on a cave expedition, shelter your friends during a retreat, or place one beside your base. A field keeps hostile mobs at bay — until its integrity runs out.
+
+**Minecraft Java · 1.0.0 · Fabric / Forge / NeoForge**
+
+> This is a private review of the planned 1.0.0 release. The repository and download artifacts have not been made public. NeoForge 26.4.1 uses a beta loader.
+
+## Features
+
+- **Portable shelter:** hold a lantern in either hand or place it on a surface or hang it from a support. Activate it with a single input.
+- **Protection that can fail:** repel configured hostile mobs, suppress their normal spawning inside the field, and intercept supported external attacks. Taking hits damages the barrier; cracks and break effects communicate its remaining integrity.
+- **Survival progression:** refill with amethyst and upgrade through gold, diamond and netherite. Fuel and integrity are separate resources.
+- **Adjustable visuals:** Cube or Dome shape, five field display modes, an independent ground outline, 2D and 3D held models, and optional stylized impact effects.
+- **Designed around server rules:** clients can customize presentation, while the server owns field shape, recharge policy and protection. A separate Creative-only lantern offers infinite fuel and integrity where authorised.
+
+## Getting started
+
+### Craft a Ward Lantern
+
+Place one normal lantern in the centre of a crafting grid and four amethyst shards around it:
+
+| | | |
+|:---:|:---:|:---:|
+| | Amethyst | |
+| Amethyst | Lantern | Amethyst |
+| | Amethyst | |
+
+Hold the lantern and press **G**. Keep it equipped to maintain the field, or place it and use the normal interaction to toggle it.
+
+Each amethyst shard restores up to 40 of the lantern's 120 fuel capacity. You can also refill in a crafting grid with one shard. In Auto mode, a held lantern can consume shards from your inventory as needed. For manual feeding, use an amethyst shard with the lantern in your other hand; placed lanterns accept right-click feeding.
+
+### Progression
+
+| Lantern | Upgrade from previous tier | Radius | Integrity | Passive time on full fuel* |
+|:--|:--|--:|--:|--:|
+| Ward | Lantern + 4 amethyst shards | 3 blocks | 12 | 8 min |
+| Gold | Gold ingot | 3 blocks | 16 | 10 min |
+| Diamond | Diamond | 4 blocks | 24 | 12 min |
+| Netherite | Netherite ingot | 5 blocks | 36 | 14 min |
+
+*At 20 ticks per second without refills or interruptions from a breach. Upgrade in the crafting grid with the previous lantern. Remaining fuel is preserved. These numbers describe the default Survival tiers; they do not mean a higher tier can survive all attacks.
+
+A separate Creative Ward Lantern is available through the Creative inventory, not as a Survival upgrade. It has a radius of 5 blocks; infinite protection is subject to server-side Creative permission.
+
+### Controls
+
+| Default | Action |
+|:--|:--|
+| G | Toggle a held ward |
+| H | Cycle the field's display mode |
+| K | Open Ward Lantern settings |
+| V | Switch held item between sprite (2D) and model (3D) |
+| Right-click placed lantern | Toggle it, even with another item in hand; feed when holding amethyst |
+| Sneak + right-click | Bypass the ward interaction to use the normal held-item action |
+
+The keyboard bindings are configurable in Minecraft's Controls menu. Opening inventory does not intentionally disable protection; removing the ward from the equipped slot does.
+
+## Protection and integrity
+
+The shield can intercept many vanilla hostile attacks originating outside it: pursuing mobs, hostile arrows, several other projectiles, Warden sonic booms, certain harmful splash/cloud effects and external explosions. Attacks consume integrity; stronger enemies and effects can break the field quickly. Carried and placed wards use the same boundary rules.
+
+Protection is **not invincibility**. A blast originating inside your camp can still hurt you. Fall damage, lava, hunger, existing poison, friendly projectiles and unknown modded attacks are not universally cancelled. The mod is not a land-claim or anti-PvP system.
+
+Turn off the lantern when safe. Integrity gradually recovers when the field is no longer under attack, twice as fast while inactive with the default policy (first repair after 8 seconds active or 4 seconds inactive, then one point every 2 or 1 seconds). A breach still imposes a ten-second recovery lockout. Inspect a placed lantern directly for its status. The AUTO integrity bar appears temporarily on hits, repairs and refills; fuel has its own item bar and tooltip.
+
+## Make the ward yours
+
+Open the configuration screen with **K**. Hover over the settings for descriptions.
+
+- **Ward Display:** Adaptive, Full, Outline, Dots, Off. The choice changes presentation, not protection.
+- **Ground Outline:** independently shows the terrain-following boundary.
+- **Held item:** Sprite or Model, with an optional 3D grip.
+- **Integrity HUD:** Auto, Always, Off.
+- **Fun Effects:** optional fullscreen impact frames (Off, Hits and Breach, Breach Only), heavy impacts and stylized breaks. These are client-side visual effects, disabled by default.
+- **Rules:** Cube is the default for new worlds; existing explicit Dome choices are kept. Recharge can be Auto or Manual. In multiplayer these settings are controlled by the server.
+
+Placed active lanterns provide light. For light cast by a held lantern, a compatible optional dynamic lighting mod is required. The model's violet glow is not a guarantee of violet-coloured light on terrain.
+
+## Installation & supported versions
+
+Install **one** Ward Lantern JAR matching both Minecraft and the loader. On multiplayer, use the same reviewed artifact on client and server. Install Fabric API only if using Fabric. A Forge JAR marked `-unobfuscated` is a development artifact, not for players.
+
+The following exact combinations were used for the 1.0.0 review:
+
+| Minecraft Java | Loader | Fabric API | Java |
+|:--|:--|:--|--:|
+| 1.20.1 | Fabric 0.16.14 | 0.92.2+1.20.1 | 17 |
+| 1.20.1 | Forge 47.4.32 | — | 17 |
+| 1.21.1 | Fabric 0.16.14 | 0.116.12+1.21.1 | 21 |
+| 1.21.1 | NeoForge 21.1.268 | — | 21 |
+| 26.4.1 | Fabric 0.20.1 | 0.170.1+26.4.1 | 25 |
+| 26.4.1 | NeoForge 26.4.1.4-beta | — | 25 |
+
+The [support matrix](SUPPORT-MATRIX.md) lists the exact review scope and [validated artifact fingerprints](qa/reviewed-1.0.0.json). Other Minecraft releases and loaders are not implied. Mod Menu integration is optional on Fabric. Held dynamic light depends on version-specific integrations; most cross-mod combinations are not part of this acceptance.
+
+Back up your world before changing mod versions. Never downgrade a world to an earlier Minecraft version to try a Ward Lantern port.
+
+## Server configuration
+
+Server-side settings are in `config/wardlantern-server.properties`:
+
+```properties
+shape=CUBE
+recharge=AUTO
+regenDelayTicks=160
+regenIntervalTicks=40
+```
+
+These repair values are expressed in active-mode credits (20 per second active, 40 inactive). The client has a separate `wardlantern-client.properties` for render preferences. See [the player guide](PLAYER-GUIDE.md). Dedicated server administrators can also customise monster categories with the `wardlantern:repel`, `exempt`, `light`, `heavy` and `crushing` entity-type tags in a datapack; this does not add universal compatibility with modded attacks.
+
+## FAQ
+
+**Why did my lantern stop protecting me?** Check that it is held or placed and active, that amethyst fuel remains, and that the field has not breached. Recharging fuel is not the same as repairing integrity.
+
+**Can I hide the field but still keep protection?** Yes. Set Ward Display to Off; the independently configurable ground outline can remain visible.
+
+**Can I use a belt, custom first-person renderer, coloured lights or a shader pack?** Some integrations were tested during development, but not every loader and release. The real Traveler’s Lantern equipment slot integration is specific to Fabric 26.4.1 (Traveler’s Lantern 0.4.34); it is not a general Curios or cosmetic belt integration. Disable the optional grip if a third-party hand renderer conflicts, and compare the default renderer when reporting a visual issue.
+
+**The Forge 1.20.1 installer reports invalid slim/extra checksums. Is the mod broken?** This can happen before the mod loads because of a difference in the installer-generated compression output. Do not ignore installer checksum failures or change the game's required Java 17 runtime. The [local startup diagnosis](qa/FORGE-1.20.1-STARTUP.md) explains the verified repair.
+
+**Can I publish or redistribute this project?** Not yet. See the [rights notice](LICENSE-NOTICE.md) and [provenance](PROVENANCE.md). No open-source licence has been granted by this private review.
+
+## Development
+
+Each supported loader/version has its own native project under [ports/](ports/). Build the matching project with the required Java toolchains and Gradle; see [BUILDING.md](BUILDING.md). The [architecture notes](ARCHITECTURE.md) describe shared rules and loader-specific code.
+
+For a reproducible bug report, include Minecraft version, loader and version, Ward JAR fingerprint, relevant mods and renderer settings, what you expected, and a short screenshot/clip or relevant sanitized error log. Don't include access tokens, account credentials or private world data.
+
+Read the [release review](qa/REVIEW-1.0.0.md), [Forge world-space correction](qa/FORGE-1.20.1-RC2.md) and [changelog](CHANGELOG.md). Tests establish the stated scope; they do not guarantee every possible mod combination, shader, server or hardware setup.
+
+---
+
+Ward Lantern is an unofficial Minecraft mod, not affiliated with Mojang or Microsoft. See [provenance and credits](PROVENANCE.md).

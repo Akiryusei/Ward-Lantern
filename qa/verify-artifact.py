@@ -4,11 +4,13 @@ from pathlib import Path
 p=argparse.ArgumentParser()
 p.add_argument('jar',type=Path);p.add_argument('loader',choices=('fabric','forge','neoforge'));p.add_argument('game',choices=('1.20.1','1.21.1','26.4.1'))
 p.add_argument('--frozen',action='store_true',help='Require the exact reviewed 1.0.0 artifact')
+p.add_argument('--reviewed',action='store_true',help='Require the human-reviewed candidate artifact')
 a=p.parse_args()
 if not __debug__: raise RuntimeError('Assertions required')
 digest=hashlib.sha256(a.jar.read_bytes()).hexdigest()
-if a.frozen:
- builds=json.loads(Path(__file__).with_name('official-1.0.0.json').read_text())
+if a.frozen and a.reviewed: p.error('Choose one artifact generation')
+if a.frozen or a.reviewed:
+ builds=json.loads(Path(__file__).with_name('reviewed-1.0.0.json' if a.reviewed else 'official-1.0.0.json').read_text())
  if builds[a.loader+'-'+a.game]!={'jar':a.jar.name,'sha256':digest}:
   p.error('File name or SHA-256 differs from the frozen build')
 with zipfile.ZipFile(a.jar) as z:
